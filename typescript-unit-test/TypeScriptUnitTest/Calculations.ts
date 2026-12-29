@@ -1,14 +1,14 @@
-﻿
-
-
-module Calculations {
-	export class SimpleMath
-	{
-		constructor(message: string) {
+namespace Calculations {
+	export class SimpleMath {
+		add(i: number, j: number): number {
+			return i + j;
 		}
 
-		add(i:number, j:number) {
-			return true;
+		divide(i: number, j: number): number {
+			if (j === 0) {
+				throw new Error("0では割れません。");
+			}
+			return i / j;
 		}
 	}
-} 
+}

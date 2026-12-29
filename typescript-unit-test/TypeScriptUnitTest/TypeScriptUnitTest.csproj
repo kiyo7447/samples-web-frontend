@@ -11,6 +11,8 @@
     <DebugType>full</DebugType>
     <DebugSymbols>true</DebugSymbols>
     <TypeScriptToolsVersion>1.4</TypeScriptToolsVersion>
+    <!-- .jsはtsconfig.jsonでコンパイル済み。Visual Studioでは再コンパイルしない -->
+    <TypeScriptCompileBlocked>true</TypeScriptCompileBlocked>
     <UseIISExpress>true</UseIISExpress>
     <IISExpressSSLPort />
     <IISExpressAnonymousAuthentication />

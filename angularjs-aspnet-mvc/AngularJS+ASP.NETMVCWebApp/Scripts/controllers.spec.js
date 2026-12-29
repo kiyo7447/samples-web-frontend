@@ -6,7 +6,7 @@
 describe('Controllers: HomeCtrl', function () {
     var $scope, ctrl;
 
-    beforeEach(module('app.controllers'));
+    beforeEach(module('app'));
 
     beforeEach(inject(function ($rootScope, $controller) {
         $scope = $rootScope.$new();
@@ -14,29 +14,30 @@ describe('Controllers: HomeCtrl', function () {
     }));
 
     it('should set a page title', function () {
-        expect($scope.$root.title).toBe('AngularJS SPA Template for Visual Studio');
+        expect($scope.$root.title).toBe('Home Title | Set Angular');
     });
 });
 
-describe('Controllers: AboutCtrl', function () {
-    var $scope, ctrl;
+// AboutCtrlとContactsCtrlは、画面（cshtml）が読み込まれたときにaddControllerで登録される
+describe('addController', function () {
+    beforeEach(module('app'));
 
-    beforeEach(module('app.controllers'));
+    it('should register a controller after bootstrap', inject(function ($rootScope, $controller) {
+        app.addController('LazyCtrl', ['$scope', function ($scope) {
+            $scope.message = 'lazy';
+        }], true);
 
-    beforeEach(inject(function ($rootScope, $controller) {
-        $scope = $rootScope.$new();
-        ctrl = $controller('AboutCtrl', { $scope: $scope });
+        var $scope = $rootScope.$new();
+        $controller('LazyCtrl', { $scope: $scope });
+
+        expect($scope.message).toBe('lazy');
     }));
-
-    it('should set a page title', function () {
-        expect($scope.$root.title).toBe('AngularJS SPA | About');
-    });
 });
 
 describe('Controllers: LoginCtrl', function () {
     var $scope, ctrl;
 
-    beforeEach(module('app.controllers'));
+    beforeEach(module('app'));
 
     beforeEach(inject(function ($rootScope, $controller) {
         $scope = $rootScope.$new();
@@ -51,7 +52,7 @@ describe('Controllers: LoginCtrl', function () {
 describe('Controllers: Error404Ctrl', function () {
     var $scope, ctrl;
 
-    beforeEach(module('app.controllers'));
+    beforeEach(module('app'));
 
     beforeEach(inject(function ($rootScope, $controller) {
         $scope = $rootScope.$new();

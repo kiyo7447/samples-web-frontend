@@ -16,4 +16,6 @@ CSSプリプロセッサーのLESSを、ASP.NETのWebプロジェクトで試し
 
 ## 開き方
 
+Webサーバー経由で `WebApplicationLessTest/default.html` を開きます。LESSはブラウザー上でコンパイルされます。`file://` では動きません。
+
 `WebApplicationLessTest.sln` をVisual Studioで開きます。

@@ -1,0 +1,22 @@
+<div class="input-group input-group-lg">
+	<span class="input-group-addon" id="mail-subject">件名：</span>
+	<input type="text" class="form-control" aria-describedby="mail-subject" ng-model="message.subject" readonly>
+</div>
+<div class="input-group input-group-lg">
+	<span class="input-group-addon" id="mail-sender">送信者：</span>
+	<input type="text" class="form-control" aria-describedby="mail-sender" ng-model="message.sender" readonly>
+</div>
+<div class="input-group input-group-lg">
+	<span class="input-group-addon" id="mail-date">日時：</span>
+	<input type="text" class="form-control" aria-describedby="mail-date" value="{{message.date | date:'yyyy/MM/dd HH:mm'}}" readonly>
+</div>
+<div>
+	<strong>宛先：</strong>
+	<span ng-repeat="recipient in message.recipients">{{recipient}}{{$last ? "" : ", "}}</span>
+</div>
+<div>{{message.message}}</div>
+<a href="#/BMail">メッセージリストに戻る</a>
+
+<!--アイコンテスト-->
+<span class="glyphicon glyphicon-search" aria-hidden="true"></span>
+<span class="glyphicon glyphicon-xbt" aria-hidden="true"></span>

@@ -1,11 +1,11 @@
 ﻿<!DOCTYPE html>
-<html lang="en" ng-app="app">
+<html lang="ja" ng-app="app">
 <head>
 	<meta charset="utf-8">
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
 	<title ng-bind="title">@(PageData["title"] ?? "AngularJS SPA Template for Visual Studio")</title>
 	<meta name="description" content="@PageData["description"]">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<base href="/" />
 	@Styles.Render("~/content/css/app")
 </head>
@@ -35,12 +35,13 @@
 						<a href="/home/contacts">Contacts</a>
 					</li>
 					<li>
-						<a href="/home/message">Message</a>
+						@* 対応する画面がないURLの例。404の画面になる *@
+						<a href="/home/message">Not Found</a>
 					</li>
 				</ul>
 				<ul class="nav navbar-nav navbar-right">
 					<li>
-						<a href="./login">Sign In</a>
+						<a href="/login">Sign In</a>
 					</li>
 				</ul>
 			</nav>

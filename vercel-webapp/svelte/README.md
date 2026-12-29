@@ -17,6 +17,22 @@ To get started with Svelte, along with [Serverless Functions](https://vercel.com
 ```shell
 $ npx degit sveltejs/template my-svelte-project
 ```
+
 # Abe Memo
-* APIが機能しない。。。なぜ？
-* TypeScriptの導入がReactに比べるとよくわからない？？
+
+## `npm run dev` で API が機能しない理由
+
+`npm run dev` は、`public/` の静的ファイルだけを配信します。`api/` のサーバーレス関数を実行するのはVercelなので、手元では [Vercel CLI](https://vercel.com/docs/cli) を使います。
+
+```shell
+npx vercel dev
+```
+
+## TypeScript の導入
+
+`scripts/setupTypeScript.js` を実行すると、TypeScript用の構成に変換されます。元に戻す機能はないため、先にコミットしてください。
+
+```shell
+node scripts/setupTypeScript.js
+npm install
+```

@@ -1,19 +1,21 @@
 <!DOCTYPE html>
-<html>
+<html lang="ja">
   <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>レスポンシブなナビゲーションバー</title>
     <link data-require="bootstrap-css@*" data-semver="3.1.1" rel="stylesheet" href="./css/bootstrap.min.css" />
-    <link rel="stylesheet"                                                    href="./css/bootstrap.min.css">
     <script data-require="jquery@1.11.0" data-semver="1.11.0" src="js/jquery-1.11.1.min.js"></script>
     <script data-require="bootstrap@*" data-semver="3.1.1" src="./js/bootstrap.min.js"></script>
     <script data-require="angular.js@1.2.16" data-semver="1.2.16" src="https://ajax.googleapis.com/ajax/libs/angularjs/1.2.17/angular.min.js"></script>
-    <script data-require="angular-ui-bootstrap@*" data-semver="0.10.0" src="http://angular-ui.github.io/bootstrap/ui-bootstrap-tpls-0.10.0.min.js"></script>
+    <script data-require="angular-ui-bootstrap@*" data-semver="0.10.0" src="https://angular-ui.github.io/bootstrap/ui-bootstrap-tpls-0.10.0.min.js"></script>
     <script>
       var app = angular.module('sampleApp',['ui.bootstrap']);
-      app.controller('MainCtrl',
+      app.controller('MainCtrl', ['$scope',
         function($scope) {
           $scope.title = 'Responsive Navbar with ui.bootstrap Sample';
           $scope.isCollapsed = true;
-        }
+        }]
       );
     </script>
   </head>
@@ -25,10 +27,8 @@
 
 <!-- header -->
 <header>
-<hgroup>
 
     <h1 ng-cloak>{{title}}</h1>
-</hgroup>
     <nav class="navbar navbar-default" role="navigation">
       <div class="container-fluid">
       
@@ -95,24 +95,24 @@
 
 <!-- event -->
 <div id="event">
-<h2>�C�x���g���</h2>
-<h3>�C�x���g�^�C�g��01�e�L�X�g</h3>
-<p><img src="images/image_01.gif" />�e�L�X�g�e�L�X�g�e�L�X�g�e�L�X�g�e�L�X�g�e�L�X�g </p>
-<h3>�C�x���g�^�C�g��02�e�L�X�g</h3>
-<p><img src="images/image_02.gif" />�e�L�X�g�e�L�X�g�e�L�X�g�e�L�X�g�e�L�X�g�e�L�X�g </p>
+<h2>イベント情報</h2>
+<h3>イベントタイトル01テキスト</h3>
+<p><img src="images/image_01.gif" alt="" />テキストテキストテキストテキストテキストテキスト </p>
+<h3>イベントタイトル02テキスト</h3>
+<p><img src="images/image_02.gif" alt="" />テキストテキストテキストテキストテキストテキスト </p>
 </div>
 <!-- /event -->
 
 <!-- news -->
 <div id="news">
-<h2>�X�V���</h2>
+<h2>更新情報</h2>
 <dl>
-  <dt><span>[2012�N01��01��] </span>�@���m�点�^�C�g��01�e�L�X�g</dt>
-  <dd> �e�L�X�g�e�L�X�g�e�L�X�g�e�L�X�g�e�L�X�g�e�L�X�g�e�L�X�g </dd>
-  <dt><span>[2012�N01��01��] </span>�@���m�点�^�C�g��02�e�L�X�g</dt>
-  <dd> �e�L�X�g�e�L�X�g�e�L�X�g�e�L�X�g�e�L�X�g�e�L�X�g�e�L�X�g </dd>
-  <dt><span>[2012�N01��01��]</span>�@���m�点�^�C�g��03�e�L�X�g</dt>
-  <dd> �e�L�X�g�e�L�X�g�e�L�X�g�e�L�X�g�e�L�X�g�e�L�X�g�e�L�X�g </dd>
+  <dt><span>[2012年01月01日] </span>　お知らせタイトル01テキスト</dt>
+  <dd> テキストテキストテキストテキストテキストテキストテキスト </dd>
+  <dt><span>[2012年01月01日] </span>　お知らせタイトル02テキスト</dt>
+  <dd> テキストテキストテキストテキストテキストテキストテキスト </dd>
+  <dt><span>[2012年01月01日]</span>　お知らせタイトル03テキスト</dt>
+  <dd> テキストテキストテキストテキストテキストテキストテキスト </dd>
 </dl>
 </div>
 <!-- /news -->
@@ -123,8 +123,8 @@
     
     <!-- footer -->
 <footer>
-<address>�T�C�g�ւ̂��₢���킹�F<a href="mailto:info@example.com">info@example.com</a></address>
-<p class="copyright"><small>COPYRIGHT &copy; HTML5�ŃT�C�g����낤 AllRIGHTS RESERVED.</small></p>
+<address>サイトへのお問い合わせ：<a href="mailto:info@example.com">info@example.com</a></address>
+<p class="copyright"><small>COPYRIGHT &copy; HTML5でサイトを作ろう AllRIGHTS RESERVED.</small></p>
 </footer>
 <!-- /footer -->
 

@@ -6,10 +6,11 @@ Bootstrapの使い方を段階的に試したHTMLのサンプルです。
 
 `www/` の主なファイルは次のとおりです。
 
-- `index_a_hellow.html`: 最初のページ
+- `index.html`: 目次
+- `index_a_hello.html`: 最初のページ
 - `index_b_button.html`: ボタン
 - `index_c_button_size.html`: ボタンのサイズ
-- `index_d_complate.html`、`index.html`: 完成形のページ
+- `index_d_complete.html`: 完成形のページ
 
 ## 環境
 

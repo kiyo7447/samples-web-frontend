@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+	<meta charset="utf-8" />
+	<title>HTTP通信（$http）</title>
+	<script src="Scripts/angular.js"></script>
+	<script src="http.js"></script>
+</head>
+<body>
+	<div ng-app="app" ng-controller="httpController">
+		<p>同じフォルダのhttp.jsonを取得します。file://では動かないため、Webサーバー経由で開いてください。</p>
+		<button ng-click="get()">JSONを取得</button><br />
+		<strong>status:</strong>{{status}}<br />
+		<strong>data:</strong><pre>{{data | json}}</pre>
+	</div>
+
+
+</body>
+</html>

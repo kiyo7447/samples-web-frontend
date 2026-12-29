@@ -1,4 +1,4 @@
-module tsUnit {
+namespace tsUnit {
     export class Test {
         private tests: TestDefintion[] = [];
         private testRunLimiter: TestRunLimiter;
@@ -259,7 +259,7 @@ module tsUnit {
                 window.location.reload();
 
                 if (typeof previousHandler === 'function') {
-                    previousHandler(ev);
+                    previousHandler.call(window, ev);
                 }
             };
         }

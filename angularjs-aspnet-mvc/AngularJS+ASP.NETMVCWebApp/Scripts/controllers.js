@@ -5,6 +5,13 @@
 
 console.log('load controllers.js');
 
+// Google Analyticsのタグ（window.ga）を読み込んでいるときだけ送信する
+function trackPageView($window, page) {
+    if ($window.ga) {
+        $window.ga('send', 'pageview', page);
+    }
+}
+
 angular.module('app', ['ui.router', 'ngCookies'])
     // Path: /
     .controller('HomeCtrl', ['$scope', '$location', '$window', '$cookies',function ($scope, $location, $window, $cookies) {
@@ -12,7 +19,10 @@ angular.module('app', ['ui.router', 'ngCookies'])
         $scope.message = 'Hello Home Page! | Set Angular MVC';
         $scope.$on('$viewContentLoaded', function () {
         	console.log('viewContentLoaded Home Controller');
-        	$cookies.put('home-cookie', 'home-cookie-value', { exprires: new Date() });
+        	// 有効期限は1年後。過去の日時を指定すると、Cookieは保存されない
+        	var expires = new Date();
+        	expires.setFullYear(expires.getFullYear() + 1);
+        	$cookies.put('home-cookie', 'home-cookie-value', { expires: expires });
         	//$window.ga('send', 'pageview', { 'page': $location.path(), 'title': $scope.$root.title });
         });
     }])
@@ -46,7 +56,7 @@ angular.module('app', ['ui.router', 'ngCookies'])
             return false;
         };
         $scope.$on('$viewContentLoaded', function () {
-            $window.ga('send', 'pageview', { 'page': $location.path(), 'title': $scope.$root.title });
+            trackPageView($window, { 'page': $location.path(), 'title': $scope.$root.title });
         });
     }])
 
@@ -54,7 +64,7 @@ angular.module('app', ['ui.router', 'ngCookies'])
     .controller('Error404Ctrl', ['$scope', '$location', '$window', function ($scope, $location, $window) {
         $scope.$root.title = 'Error 404: Page Not Found';
         $scope.$on('$viewContentLoaded', function () {
-            $window.ga('send', 'pageview', { 'page': $location.path(), 'title': $scope.$root.title });
+            trackPageView($window, { 'page': $location.path(), 'title': $scope.$root.title });
         });
     }]);
 

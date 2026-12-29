@@ -11,6 +11,8 @@
     <DebugType>full</DebugType>
     <DebugSymbols>true</DebugSymbols>
     <TypeScriptToolsVersion>1.4</TypeScriptToolsVersion>
+    <!-- .jsはtsconfig.jsonでコンパイル済み。Visual Studioでは再コンパイルしない -->
+    <TypeScriptCompileBlocked>true</TypeScriptCompileBlocked>
     <UseIISExpress>true</UseIISExpress>
     <IISExpressSSLPort />
     <IISExpressAnonymousAuthentication />
@@ -32,10 +34,10 @@
     <Content Include="Scripts\jquery-1.7.1.min.js" />
     <Content Include="Scripts\underscore.js" />
     <Content Include="Scripts\underscore.min.js" />
-    <Content Include="Thmes\unitepos.css">
+    <Content Include="Themes\unitepos.css">
       <DependentUpon>unitepos.scss</DependentUpon>
     </Content>
-    <Content Include="Thmes\unitepos.min.css">
+    <Content Include="Themes\unitepos.min.css">
       <DependentUpon>unitepos.css</DependentUpon>
     </Content>
     <Content Include="web.config" />
@@ -49,8 +51,8 @@
     <TypeScriptCompile Include="Scripts\typings\unitepos\unitepos.d.ts" />
   </ItemGroup>
   <ItemGroup>
-    <Content Include="Thmes\unitepos.scss" />
-    <Content Include="Thmes\unitepos.css.map">
+    <Content Include="Themes\unitepos.scss" />
+    <Content Include="Themes\unitepos.css.map">
       <DependentUpon>unitepos.css</DependentUpon>
     </Content>
     <None Include="web.Debug.config">

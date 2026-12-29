@@ -1,5 +1,5 @@
 "use strict";
-var Greeter = (function () {
+var Greeter = /** @class */ (function () {
     function Greeter(element) {
         this.element = element;
         this.element.innerHTML += "The time is: ";
@@ -12,10 +12,10 @@ var Greeter = (function () {
         this.timerToken = setInterval(function () { return _this.span.innerHTML = new Date().toUTCString(); }, 500);
     };
     Greeter.prototype.stop = function () {
-        clearTimeout(this.timerToken);
+        clearInterval(this.timerToken);
     };
     return Greeter;
-})();
+}());
 window.onload = function () {
     var el = document.getElementById('content');
     var greeter = new Greeter(el);

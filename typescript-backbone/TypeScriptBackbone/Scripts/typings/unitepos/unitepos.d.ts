@@ -11,6 +11,7 @@ declare module Backbone {
         destroy(): void;
         bind(ev: string, f: Function, ctx?: any): void;
         toJSON(): any;
+        validationError: any;
     }
     export class Collection<T> {
         constructor(models?, opts?);

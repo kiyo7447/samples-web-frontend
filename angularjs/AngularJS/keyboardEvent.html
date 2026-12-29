@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+	<meta charset="utf-8" />
+	<title>キーボードイベント</title>
+	<script src="Scripts/angular.js"></script>
+</head>
+<body ng-app="mainModule" ng-controller="mainController" ng-keydown="onKeyDown($event)" >
+	<div>
+		<label>
+			Type something:
+			<input type="text"
+				   ng-keydown="onKeyDown($event)"
+				   ng-keyup="onKeyUp($event)"
+				   ng-keypress="onKeyPress($event)" />
+		</label><br />
+		<strong>KEY DOWN RESULT:</strong> {{onKeyDownResult}}<br />
+		<strong>KEY UP RESULT:</strong> {{onKeyUpResult}}<br />
+		<strong>KEY PRESS RESULT:</strong> {{onKeyPressResult}}
+	</div>
+
+<script>
+	angular.module("mainModule", [])
+  .controller("mainController", function ($scope) {
+  	// Initialization
+  	$scope.onKeyDownResult = "";
+  	$scope.onKeyUpResult = "";
+  	$scope.onKeyPressResult = "";
+
+  	// Utility functions
+  	var getKeyboardEventResult = function (keyEvent, keyEventDesc) {
+  		return keyEventDesc + " (keyCode: " + (window.event ? keyEvent.keyCode : keyEvent.which) + ")";
+  	};
+
+  	var c = 0;
+
+  	// Event handlers
+  	$scope.onKeyDown = function ($event) {
+  		c++;
+  		console.log("onKeyDown:" + c);
+  		$scope.onKeyDownResult = getKeyboardEventResult($event, "Key down");
+  	};
+
+  	$scope.onKeyUp = function ($event) {
+  		c++;
+  		console.log("onKeyUp:" + c);
+  		$scope.onKeyUpResult = getKeyboardEventResult($event, "Key up");
+  	};
+
+  	$scope.onKeyPress = function ($event) {
+  		c++;
+  		console.log("onKeyPress:" + c);
+  		$scope.onKeyPressResult = getKeyboardEventResult($event, "Key press");
+  	};
+  });
+</script>
+<!--
+http://www.angularjshub.com/examples/eventhandlers/keyboardevents/
+
+	文字キーをinputで押したときの順番
+	onKeyDown（input） → onKeyDown（body） → onKeyPress → onKeyUp
+	onKeyDownが2回呼ばれるのは、inputとbodyの両方にng-keydownを付けていて、
+	イベントが親要素へ伝わる（バブリングする）ため。
+	input側で$event.stopPropagation()を呼ぶと1回になる。
+
+	CtrlやAltなど文字を入力しないキーでは、onKeyPressは発生しない。
+-->
+</body>
+</html>
