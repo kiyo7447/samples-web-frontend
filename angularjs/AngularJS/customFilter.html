@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+	<meta charset="utf-8" />
+    <title>独自フィルター</title>
+	<script src="Scripts/angular.js"></script>
+</head>
+<body ng-app="app" ng-controller="customFilterController">
+	<input ng-model="search">
+	<table>
+		<tr ng-repeat="e in entities | myFilter:search">
+			<td>{{e.name}}</td>
+		</tr>
+	</table>
+
+<script>
+
+	var module = angular.module("app", []);
+
+	//http://codezine.jp/article/detail/8698
+
+
+	module.controller('customFilterController', ['$scope', function ($scope) {
+		$scope.search = "ab";
+		$scope.entities = [{ name: "abc", city: "yoshida" }, { name: "def", city: "高崎" }, { name: "ghi", city: "Kosin" },
+
+		{ name: "abe", city: "コシン" }];
+
+	}]).filter("myFilter", function ($filter) {
+		return function (items, input) {
+			//Filter前の処理
+
+			//このフィルダは、標準のフィルタです。
+			//nameやcityを調べてあいまい検索をします。
+			var result = $filter('filter')(items, input);
+			//Filter後の処理
+
+			return result;
+		}
+	});
+</script>
+<!--
+	http://qiita.com/armorik83/items/8e1f8003d4be8bb8555ef
+-->
+</body>
+</html>

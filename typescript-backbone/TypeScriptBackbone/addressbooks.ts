@@ -1,4 +1,4 @@
-﻿/// <reference path="scripts/typings/unitepos/unitepos.d.ts" />
+﻿/// <reference path="Scripts/typings/unitepos/unitepos.d.ts" />
 
 /*
 
@@ -142,10 +142,6 @@ class Address extends ModelCommon {
 		if (errors.length) return errors;	
 	}
 
-	//test method
-	abe() {
-		this.baseMethod("");
-	}
 }
 
 
@@ -163,24 +159,27 @@ class AddressCollection extends Backbone.Collection<Address>
 
 var g_Addresses = new AddressCollection();
 
+//エラーメッセージを表示する。空の配列を渡すと消える。
+//#msgはAddressViewの要素（li）の外にあるため、this.$("#msg")では見つからず、$("#msg")で探す。
+function showMessage(errors: { attr: string; message: string; }[]) {
+	$("#msg").text(_.pluck(errors, "message").join(" "));
+}
+
 class AddressView extends Backbone.View {
 	
 	model: Address;
 	input: JQuery;
 
 	constructor(options?) {
-		this.tagName = "li";
-
-		//TODO:これが無くてなぜ動作する？？
-		//this.className = "address-item";
-
-		//イベントハンドラの設定				
-		this.events =  {
-			"dblclick label.name": "_rename",
-			"click button.delete": "_clear"
-		};
-
-		super(options);
+		//Backbone.Viewは、コンストラクターの中で要素の作成とイベントの登録を行う。
+		//super()より前にthisは使えないため、オプションとして渡す。
+		super(_.extend({
+			tagName: "li",
+			events: {
+				"dblclick label.name": "_rename",
+				"click button.delete": "_clear"
+			}
+		}, options));
 
 		this.model.bind("change", this._render, this);
 		this.model.bind("destroy", this.remove, this);
@@ -190,27 +189,25 @@ class AddressView extends Backbone.View {
 
 
 	_render() {
-		//jquery.d.tsをNuGetで取得して対応
-		var e = $('<label class="name">').text(this.model.get('name'));
-		$(this.el).html(e[0].outerHTML).append("<button class='delete'>Delete</button>");
+		//名前はtext()で入れる。HTMLとして解釈されないため、タグを入力されても安全
+		var name = $('<label class="name"></label>').text(this.model.get("name"));
+		var button = $('<button class="delete">Delete</button>');
+		this.$el.empty().append(name).append(button);
 		return this;
 	}
 
-	//d,eは空です。
-	_renderMessage(a, errors,c,d,e) {
-		var es = a.validationError;
-		_.each(errors,(e:any) => {
-			if (e.attr === "name") {
-				//TODO:えらーを表示できない
-				//this.$("#msg").html(e.message).show();
-				//↓  this.があると何が変わるのか？
-				$("#msg").html(e.message).show();
-			}
-		});
+	//検証に失敗したとき（invalidイベント）に呼ばれる
+	_renderMessage(model, errors) {
+		showMessage(errors);
 	}
 
 	_rename() {
 		var newName = window.prompt("新しい名前を入力してください。", this.model.get("name"));
+		//キャンセルするとnullが返る
+		if (newName === null) return;
+
+		showMessage([]);
+		//saveはvalidateを呼び、失敗すると保存せずにfalseを返す
 		this.model.save("name", newName);
 	}
 
@@ -218,8 +215,6 @@ class AddressView extends Backbone.View {
 		this.model.destroy();
 	}
 }
-
-//AddressView.prototype.events => {};
 
 class AppView extends Backbone.View {
 
@@ -240,6 +235,7 @@ class AppView extends Backbone.View {
 
 		g_Addresses.bind("add", this._add, this);
 		g_Addresses.bind("reset", this._addAll, this);
+		g_Addresses.bind("invalid", (collection, errors) => showMessage(errors));
 		g_Addresses.fetch();
 
 
@@ -252,16 +248,18 @@ class AppView extends Backbone.View {
 
 
 	_addAll() {
-		g_Addresses.each(this._add);
-		//this.model.each(this._add);
-
+		this.$("#list").empty();
+		g_Addresses.each((address) => this._add(address));
 	}
 
 	_keyPress(e) {
 		if (e.keyCode === 13) {
 			//Enterキーが押されたらモデルを追加する
-			g_Addresses.create({ name: this.input.val()});
-			this.input.val("");
+			//createは既定では検証しないため、validateを指定する。失敗するとfalseを返す
+			showMessage([]);
+			if (g_Addresses.create({ name: this.input.val() }, { validate: true })) {
+				this.input.val("");
+			}
 		}
 	}
 
@@ -277,68 +275,4 @@ $(() => {
 
 	new AppView({ model: g_Addresses });
 
-
-	var dec: { [key: string]: string; } = {};
-
-	dec["a"] = "1";
-	dec["b"] = "33";
-
-	console.log("a:" + dec["a"]);
-	//1
-
-	console.log("none:" + dec["hogehoge"]);
-	//undefined
-
-	_.each(dec,(v) => {
-		console.log("each:" + v);
-	});
-	//1, 33
-
-
 });
-
-
-
-//---------------------------------------------------------------------
-/*
-class Todo extends Backbone.Model {
-
-	defaults() {
-		return {
-
-		}
-	}
-
-	initialize() {
-	}
-
-	toggle() {
-
-	}
-
-	clear() {
-
-	}
-}
-
-
-class TodoList extends Backbone.Collection<Todo> {
-
-}
-
-class TodoView extends Backbone.View<Todo> {
-
-	event: Backbone.Events;
-
-	constructor(options?: Backbone.ViewOptions<Todo>) {
-		super(options);
-	}
-
-	method1() {
-
-
-	}
-
-}
-
-*/

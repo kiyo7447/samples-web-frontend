@@ -1,28 +1,31 @@
-﻿/// <reference path="scripts/tsunit/tsunit.ts" />
-/// <reference path="calculations.ts" />
+/// <reference path="Scripts/tsUnit/tsUnit.ts" />
+/// <reference path="Calculations.ts" />
 
-module CalculationsTest {
+//tsUnitは、このnamespaceがexportしたクラスのメソッドをテストとして実行する
+namespace CalculationsTest {
 	export class SimpleMathTests extends tsUnit.TestClass {
 
-		private target = new Calculations.SimpleMath("");
+		private target = new Calculations.SimpleMath();
 
-
-
-		addTest1() {
-			var result = this.target.add(1, 2);
-
-			this.areIdentical(true, result);
-
+		addReturnsSum() {
+			this.areIdentical(3, this.target.add(1, 2));
 		}
 
-
-		addTest2() {
-			var result = this.target.add(1, 2);
-
-			this.areIdentical(false, result);
-
+		addAcceptsNegativeNumber() {
+			this.areIdentical(-1, this.target.add(1, -2));
 		}
 
+		divideReturnsQuotient() {
+			this.areIdentical(2.5, this.target.divide(5, 2));
+		}
 
+		divideByZeroThrows() {
+			this.throws(() => { this.target.divide(1, 0); });
+		}
+
+		//失敗の表示を確認するには、次のコメントを外してコンパイルする
+		//addFailureSample() {
+		//	this.areIdentical(4, this.target.add(1, 2));
+		//}
 	}
 }

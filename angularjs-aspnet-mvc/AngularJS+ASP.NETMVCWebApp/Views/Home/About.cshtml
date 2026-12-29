@@ -14,7 +14,10 @@
 		$scope.cookie = 'cookie text';
 		$scope.onClick = function (e) {
 			console.log('onClick()');
-			$cookies.put('cookie-key', $scope.cookie, {exprires:new Date()});
+			// 有効期限は1年後。過去の日時を指定すると、Cookieは保存されない
+			var expires = new Date();
+			expires.setFullYear(expires.getFullYear() + 1);
+			$cookies.put('cookie-key', $scope.cookie, { expires: expires });
 		}
 		$scope.$on('$viewContentLoaded', function () {
 			console.log('viewContentLoaded About Controller');
@@ -33,6 +36,6 @@
 	<p>Demo page.</p>
 	{{message}}
 
-	<input type="text" value="{{cookie}}"/>
+	<input type="text" ng-model="cookie"/>
 	<button ng-click="onClick()">Cookieに保存する</button>
 </div>

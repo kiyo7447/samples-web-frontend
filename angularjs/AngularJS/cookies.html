@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+	<meta charset="utf-8" />
+	<title>Cookie（ngCookies）</title>
+	<script src="Scripts/angular.js"></script>
+	<script src="Scripts/angular-cookies.js"></script>
+</head>
+<body>
+	<div ng-app="app" ng-controller="Cookie14Controller">
+		firstName:{{firstName}}
+
+		<h2>Cookie</h2>
+		<section class="c-section">
+			<input type="text" ng-model="cookie_value">
+			<button ng-click="save()">Save</button>
+		</section>
+	</div>
+
+<script>
+	var module = angular.module("app", ["ngCookies"]);
+
+	module.controller('Cookie14Controller', ['$scope', '$cookies', function ($scope, $cookies) {
+		$scope.firstName = "ok";
+
+		// : (省略)
+		//  (1) 単純な値の取得と保存
+		var uid = $cookies.get('tmp_id');
+		if (!uid) {
+			uid = "123456";
+			$cookies.put('tmp_id', uid);
+		}
+		//  (2) オブジェクト形式の取得と保存
+		var getObj = $cookies.getObject('key');
+		var obj = {
+			key: 'sample'
+		};
+		$cookies.putObject('key', obj);
+		var opts = $cookies.get('opts');	// 初回はundefined、2回目以降は(3)で保存した値
+		console.log(opts);
+		//  (3) クッキー保存時にオプションを指定（過去の日時を指定すると保存されず、既存の値も削除される）
+		var expires = new Date();
+		expires.setFullYear(expires.getFullYear() + 1);
+		$cookies.put('opts', 'value', {
+			path: '/',
+			expires: expires
+			// secure : false,
+			// domain : 'www.coltware.com'
+		});
+		//  (4) 保存してあるクッキーの値をすべて取得する方法
+		console.log($cookies.getAll());
+
+		//--------------------------------------------------------------------------------
+		var cookieKey = 'myCookie';
+
+		$scope.cookie_value = $cookies.get(cookieKey);
+
+		$scope.save = function () {
+			$cookies.put(cookieKey,$scope.cookie_value);
+			console.log("save cookie.");
+			// 文字列と連結すると[object Object]になるため、オブジェクトは単独で渡す
+			console.log($cookies.getAll());
+		}
+
+	}]);
+</script>
+<!--
+http://codezine.jp/article/detail/8698?p=2
+http://qiita.com/tsuchikazu@github/items/282bd7a990170a9adfb6
+
+
+http://whiskers.nukos.kitchen/2015/04/21/angularjs-storage.html
+-->
+</body>
+</html>

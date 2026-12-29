@@ -17,8 +17,9 @@ body {
     font-family:@main-font;
 }
 
-div {
-	float:left;
+.item {
+  display: inline-block;
+  text-align: center;
 }
 
 /*
@@ -138,10 +139,10 @@ section {
     spin(@color, 10);     // @colorより10度“色相が大きい”色を計算する
     spin(@color, -10);     // @colorより10度“色相が小さい”色を計算する
     
-    透明度を調整する
-    fadein(@color, 10%);      // @colorより10％“透明度が高い”色を計算する
-    fadeout(@color, 10%);     // @colorより10%“透明度が低い”色を計算する
-    fade(@color, 50%);        // @colorの50％の透明度を持つ色を計算する
+    不透明度を調整する
+    fadein(@color, 10%);      // @colorより不透明度を10％上げる（透けにくくなる）
+    fadeout(@color, 10%);     // @colorより不透明度を10％下げる（透けやすくなる）
+    fade(@color, 50%);        // @colorの不透明度を50％にする
 
     */
 @bg-color5:red;
@@ -178,13 +179,13 @@ section {
 }
  
 #box61 {
-  width: round(@size)*10;  // 2
+  width: round(@size)*10;  // 2px*10 = 20px
 }
 #box62 {
-  width: ceil(@size)*10;   // 2
+  width: ceil(@size)*10;   // 2px*10 = 20px
 }
 #box63 {
-  width: floor(@size)*10;  // 1
+  width: floor(@size)*10;  // 1px*10 = 10px
 }
 #box64 {
   width: percentage(0.5);   // 50%
@@ -193,7 +194,7 @@ section {
 
 /*
  スコープ
- HTMLのサンプルはなし
+ 変数はブロックごとに上書きでき、外側の@bg-colorには影響しない
  */
 .box {
   width: 100px;

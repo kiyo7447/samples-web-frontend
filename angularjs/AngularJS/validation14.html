@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+	<meta charset="utf-8" />
+	<title>入力チェック（ngMessages）</title>
+	<script src="Scripts/angular.js"></script>
+	<script src="Scripts/angular-messages.js"></script>
+	<script>
+		// ng-messagesを使うには、angular-messages.jsとngMessagesモジュールが必要
+		angular.module("app", ["ngMessages"]);
+	</script>
+</head>
+<body ng-app="app">
+	<!-- HTML標準のpattern属性は、「/」で囲まずに書く（値全体との一致で判定される） -->
+	<form name="loginForm" novalidate>
+		<p>ログインID</p>
+		<input type="text" name="userLoginId" ng-model="user.loginId" ng-minlength="4" ng-maxlength="8" pattern="[a-zA-Z0-9]+" required />
+		<!-- ng-messagesは、該当するメッセージのうち先頭の1件だけを表示する -->
+		<div ng-messages="loginForm.userLoginId.$error">
+			<span ng-message="required">必須です。</span>
+			<span ng-message="minlength">4文字以上で入力してください。</span>
+			<span ng-message="maxlength">8文字以下で入力してください。</span>
+			<span ng-message="pattern">半角英数字で入力してください。</span>
+		</div>
+		<p>パスワード</p>
+		<input type="password" name="userPassword" ng-model="user.password" pattern="[a-zA-Z0-9]{4,8}" required />
+		<div ng-messages="loginForm.userPassword.$error">
+			<span ng-message="required">必須です。</span>
+			<span ng-message="pattern">半角英数字4〜8文字で入力してください。</span>
+		</div>
+		<br />
+		<input type="submit" value="ログイン" ng-disabled="loginForm.$invalid" />
+	</form>
+
+<!--
+	https://medium.com/angularjs-meetup-south-london/angular-new-features-in-angular-1-4-b9b47077a8b2
+-->
+</body>
+</html>

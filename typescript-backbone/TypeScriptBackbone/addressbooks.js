@@ -1,10 +1,20 @@
-/// <reference path="scripts/typings/unitepos/unitepos.d.ts" />
-var __extends = this.__extends || function (d, b) {
-    for (var p in b) if (b.hasOwnProperty(p)) d[p] = b[p];
-    function __() { this.constructor = d; }
-    __.prototype = b.prototype;
-    d.prototype = new __();
-};
+"use strict";
+/// <reference path="Scripts/typings/unitepos/unitepos.d.ts" />
+var __extends = (this && this.__extends) || (function () {
+    var extendStatics = function (d, b) {
+        extendStatics = Object.setPrototypeOf ||
+            ({ __proto__: [] } instanceof Array && function (d, b) { d.__proto__ = b; }) ||
+            function (d, b) { for (var p in b) if (Object.prototype.hasOwnProperty.call(b, p)) d[p] = b[p]; };
+        return extendStatics(d, b);
+    };
+    return function (d, b) {
+        if (typeof b !== "function" && b !== null)
+            throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
+        extendStatics(d, b);
+        function __() { this.constructor = d; }
+        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+    };
+})();
 /*
 
 HTML1300: ナビゲーションが発生しました。
@@ -35,12 +45,14 @@ Address.constructor1
 Address.constructor2
 
  */
-var ModelBase = (function (_super) {
+var ModelBase = /** @class */ (function (_super) {
     __extends(ModelBase, _super);
     function ModelBase(options) {
+        var _this = this;
         console.log("ModelBase.constructor1");
-        _super.call(this, options);
+        _this = _super.call(this, options) || this;
         console.log("ModelBase.constructor2");
+        return _this;
     }
     ModelBase.prototype.defaults = function () {
         console.log("ModelBase.defaults");
@@ -57,13 +69,15 @@ var ModelBase = (function (_super) {
         return msg + ":base ok";
     };
     return ModelBase;
-})(Backbone.Model);
-var ModelCommon = (function (_super) {
+}(Backbone.Model));
+var ModelCommon = /** @class */ (function (_super) {
     __extends(ModelCommon, _super);
     function ModelCommon(options) {
+        var _this = this;
         console.log("ModelCommon.constructor1");
-        _super.call(this, options);
+        _this = _super.call(this, options) || this;
         console.log("ModelCommon.constructor2");
+        return _this;
     }
     ModelCommon.prototype.defaults = function () {
         console.log("ModelCommon.defaults");
@@ -80,22 +94,24 @@ var ModelCommon = (function (_super) {
         return msg + ":common ok";
     };
     return ModelCommon;
-})(ModelBase);
+}(ModelBase));
 //Backbone.Modelを継承したAddressクラスを定義
-var Address = (function (_super) {
+var Address = /** @class */ (function (_super) {
     __extends(Address, _super);
     //初期化
     function Address(options) {
+        var _this = this;
         console.log("Address.constructor1");
-        _super.call(this, options);
-        if (!this.get("name")) {
-            this.set({ name: this.defaults().name });
+        _this = _super.call(this, options) || this;
+        if (!_this.get("name")) {
+            _this.set({ name: _this.defaults().name });
         }
-        console.log("model name:" + this.get("name"));
-        console.log("model test:" + this.get("test"));
-        console.log("model testbase:" + this.get("testbase"));
-        console.log("model testcommon:" + this.get("testcommon"));
+        console.log("model name:" + _this.get("name"));
+        console.log("model test:" + _this.get("test"));
+        console.log("model testbase:" + _this.get("testbase"));
+        console.log("model testcommon:" + _this.get("testcommon"));
         console.log("Address.constructor2");
+        return _this;
     }
     //デフォルト値
     Address.prototype.defaults = function () {
@@ -129,96 +145,102 @@ var Address = (function (_super) {
         if (errors.length)
             return errors;
     };
-    //test method
-    Address.prototype.abe = function () {
-        this.baseMethod("");
-    };
     return Address;
-})(ModelCommon);
+}(ModelCommon));
 //
-var AddressCollection = (function (_super) {
+var AddressCollection = /** @class */ (function (_super) {
     __extends(AddressCollection, _super);
     function AddressCollection() {
-        _super.apply(this, arguments);
-        this.model = Address;
+        var _this = _super !== null && _super.apply(this, arguments) || this;
+        _this.model = Address;
         //addressbook-sampleというキーでlocalStorageを使う
-        this.localStorage = new Store("addressbook-sample");
+        _this.localStorage = new Store("addressbook-sample");
+        return _this;
     }
     return AddressCollection;
-})(Backbone.Collection);
+}(Backbone.Collection));
 var g_Addresses = new AddressCollection();
-var AddressView = (function (_super) {
+//エラーメッセージを表示する。空の配列を渡すと消える。
+//#msgはAddressViewの要素（li）の外にあるため、this.$("#msg")では見つからず、$("#msg")で探す。
+function showMessage(errors) {
+    $("#msg").text(_.pluck(errors, "message").join(" "));
+}
+var AddressView = /** @class */ (function (_super) {
     __extends(AddressView, _super);
     function AddressView(options) {
-        this.tagName = "li";
-        //TODO:これが無くてなぜ動作する？？
-        //this.className = "address-item";
-        //イベントハンドラの設定				
-        this.events = {
-            "dblclick label.name": "_rename",
-            "click button.delete": "_clear"
-        };
-        _super.call(this, options);
-        this.model.bind("change", this._render, this);
-        this.model.bind("destroy", this.remove, this);
-        this.model.bind("invalid", this._renderMessage, this);
+        //Backbone.Viewは、コンストラクターの中で要素の作成とイベントの登録を行う。
+        //super()より前にthisは使えないため、オプションとして渡す。
+        var _this = _super.call(this, _.extend({
+            tagName: "li",
+            events: {
+                "dblclick label.name": "_rename",
+                "click button.delete": "_clear"
+            }
+        }, options)) || this;
+        _this.model.bind("change", _this._render, _this);
+        _this.model.bind("destroy", _this.remove, _this);
+        _this.model.bind("invalid", _this._renderMessage, _this);
+        return _this;
     }
     AddressView.prototype._render = function () {
-        //jquery.d.tsをNuGetで取得して対応
-        var e = $('<label class="name">').text(this.model.get('name'));
-        $(this.el).html(e[0].outerHTML).append("<button class='delete'>Delete</button>");
+        //名前はtext()で入れる。HTMLとして解釈されないため、タグを入力されても安全
+        var name = $('<label class="name"></label>').text(this.model.get("name"));
+        var button = $('<button class="delete">Delete</button>');
+        this.$el.empty().append(name).append(button);
         return this;
     };
-    //d,eは空です。
-    AddressView.prototype._renderMessage = function (a, errors, c, d, e) {
-        var es = a.validationError;
-        _.each(errors, function (e) {
-            if (e.attr === "name") {
-                //TODO:えらーを表示できない
-                //this.$("#msg").html(e.message).show();
-                //↓  this.があると何が変わるのか？
-                $("#msg").html(e.message).show();
-            }
-        });
+    //検証に失敗したとき（invalidイベント）に呼ばれる
+    AddressView.prototype._renderMessage = function (model, errors) {
+        showMessage(errors);
     };
     AddressView.prototype._rename = function () {
         var newName = window.prompt("新しい名前を入力してください。", this.model.get("name"));
+        //キャンセルするとnullが返る
+        if (newName === null)
+            return;
+        showMessage([]);
+        //saveはvalidateを呼び、失敗すると保存せずにfalseを返す
         this.model.save("name", newName);
     };
     AddressView.prototype._clear = function () {
         this.model.destroy();
     };
     return AddressView;
-})(Backbone.View);
-//AddressView.prototype.events => {};
-var AppView = (function (_super) {
+}(Backbone.View));
+var AppView = /** @class */ (function (_super) {
     __extends(AppView, _super);
     function AppView(options) {
-        _super.call(this, options);
-        this.events = {
+        var _this = _super.call(this, options) || this;
+        _this.events = {
             "keypress #new-address": "_keyPress",
             "click #delete-all": "_deleteAll"
         };
         //this.model = options.model;
-        this.setElement($("#app"), true);
-        this.input = this.$("#new-address");
-        g_Addresses.bind("add", this._add, this);
-        g_Addresses.bind("reset", this._addAll, this);
+        _this.setElement($("#app"), true);
+        _this.input = _this.$("#new-address");
+        g_Addresses.bind("add", _this._add, _this);
+        g_Addresses.bind("reset", _this._addAll, _this);
+        g_Addresses.bind("invalid", function (collection, errors) { return showMessage(errors); });
         g_Addresses.fetch();
+        return _this;
     }
     AppView.prototype._add = function (address) {
         var view = new AddressView({ model: address });
         this.$("#list").append(view._render().el);
     };
     AppView.prototype._addAll = function () {
-        g_Addresses.each(this._add);
-        //this.model.each(this._add);
+        var _this = this;
+        this.$("#list").empty();
+        g_Addresses.each(function (address) { return _this._add(address); });
     };
     AppView.prototype._keyPress = function (e) {
         if (e.keyCode === 13) {
             //Enterキーが押されたらモデルを追加する
-            g_Addresses.create({ name: this.input.val() });
-            this.input.val("");
+            //createは既定では検証しないため、validateを指定する。失敗するとfalseを返す
+            showMessage([]);
+            if (g_Addresses.create({ name: this.input.val() }, { validate: true })) {
+                this.input.val("");
+            }
         }
     };
     AppView.prototype._deleteAll = function (e) {
@@ -228,62 +250,8 @@ var AppView = (function (_super) {
         }
     };
     return AppView;
-})(Backbone.View);
+}(Backbone.View));
 $(function () {
     new AppView({ model: g_Addresses });
-    var dec = {};
-    dec["a"] = "1";
-    dec["b"] = "33";
-    console.log("a:" + dec["a"]);
-    //1
-    console.log("none:" + dec["hogehoge"]);
-    //undefined
-    _.each(dec, function (v) {
-        console.log("each:" + v);
-    });
-    //1, 33
 });
-//---------------------------------------------------------------------
-/*
-class Todo extends Backbone.Model {
-
-    defaults() {
-        return {
-
-        }
-    }
-
-    initialize() {
-    }
-
-    toggle() {
-
-    }
-
-    clear() {
-
-    }
-}
-
-
-class TodoList extends Backbone.Collection<Todo> {
-
-}
-
-class TodoView extends Backbone.View<Todo> {
-
-    event: Backbone.Events;
-
-    constructor(options?: Backbone.ViewOptions<Todo>) {
-        super(options);
-    }
-
-    method1() {
-
-
-    }
-
-}
-
-*/
 //# sourceMappingURL=addressbooks.js.map

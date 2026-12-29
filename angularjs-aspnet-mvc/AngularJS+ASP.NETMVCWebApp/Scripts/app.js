@@ -34,12 +34,12 @@ angular.module('app')
             .state('login', {
                 url: '/login',
                 layout: 'basic',
-                templateUrl: '/home/login',
+                templateUrl: '/login?ajax=true',
                 controller: 'LoginCtrl'
             })
             .state('otherwise', {
                 url: '*path',
-                templateUrl: '/error/404',
+                templateUrl: '/error/notfound?ajax=true',
                 controller: 'Error404Ctrl'
             });
 

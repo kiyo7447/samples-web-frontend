@@ -5,6 +5,7 @@ BootstrapとAngularJSを使ったレスポンシブWebデザインのサンプ�
 ## 構成
 
 - `index.html`: サンプルページ
+- `index_org.html`: ナビゲーションバーだけの元のページ
 - `css/`、`js/`、`fonts/`、`images/`: ページで使うファイル
 - `bootstrap-3.1.1/`: Bootstrap本体のソース（同梱）
 

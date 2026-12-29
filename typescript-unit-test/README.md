@@ -17,4 +17,16 @@ tsUnitを使った、TypeScriptの単体テストのサンプルです。
 
 ## 開き方
 
+ブラウザーで `TypeScriptUnitTest/index.html` を開くと、テストを実行して結果を表示します。
+
 `TypeScriptUnitTest.sln` をVisual Studioで開きます。
+
+## TypeScriptのコンパイル
+
+`.js` はコンパイル済みです。`.ts` を変更したときは、TypeScript 6でコンパイルします。
+
+```shell
+npx -p typescript@6 tsc -p TypeScriptUnitTest
+```
+
+`ignoreDeprecations` の指定はTypeScript 6用です。5以前では `tsconfig.json` から削除してください。

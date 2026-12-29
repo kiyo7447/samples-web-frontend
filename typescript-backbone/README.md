@@ -17,4 +17,16 @@ Backbone.jsをTypeScriptから使う、アドレス帳を題材にしたサン�
 
 ## 開き方
 
+Webサーバー経由で `TypeScriptBackbone/index.html` を開きます。データはブラウザーのlocalStorageに保存されます。名前をダブルクリックすると変更できます。
+
 `TypeScriptBackbone.sln` をVisual Studioで開きます。
+
+## TypeScriptのコンパイル
+
+`.js` はコンパイル済みです。`.ts` を変更したときは、TypeScript 6でコンパイルします。
+
+```shell
+npx -p typescript@6 tsc -p TypeScriptBackbone
+```
+
+`ignoreDeprecations` の指定はTypeScript 6用です。5以前では `tsconfig.json` から削除してください。

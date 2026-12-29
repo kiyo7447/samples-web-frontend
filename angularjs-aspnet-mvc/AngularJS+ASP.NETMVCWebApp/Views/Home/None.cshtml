@@ -1,5 +1,5 @@
 ﻿<script>
-	var param = '@Model?.param';
+	var param = @Html.Raw(HttpUtility.JavaScriptStringEncode((string)ViewBag.Param ?? "", true));
 </script>
 <div id="ui-view" class="container" ui-view data-tmpl-url="@Request.RequestContext.RouteData.DataTokens["templateUrl"]">
 </div>

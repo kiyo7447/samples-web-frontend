@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+	<meta charset="utf-8" />
+	<title>単方向データバインディング</title>
+	<script src="Scripts/angular.js"></script>
+</head>
+<body ng-app ng-init="firstName='John';lastName='Doe';">
+	<strong>First name:</strong>{{firstName}}<br />
+	<strong>Last name:</strong><span ng-bind="lastName"></span>
+
+
+</body>
+</html>
