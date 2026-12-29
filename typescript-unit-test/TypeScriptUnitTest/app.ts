@@ -1,11 +1,9 @@
-/// <reference path="CalculationsTests.ts" />
-
 window.onload = () => {
-	var test = new tsUnit.Test(CalculationsTest);
-	var result = test.run();
+	const test = new tsUnit.Test(CalculationsTest);
+	const result = test.run();
 
 	//結果を画面とコンソールに表示する
-	test.showResults(document.getElementById("content"), result);
+	test.showResults(document.getElementById("content")!, result);
 
 	console.log(result.errors.length === 0 ? "Test Passed" : "Test Failed");
 	console.log("成功:" + result.passes.length);

@@ -1,8 +1,7 @@
-﻿
 class Greeter {
     element: HTMLElement;
     span: HTMLElement;
-    timerToken: number;
+    timerToken = 0;
 
     constructor(element: HTMLElement) {
         this.element = element;
@@ -17,17 +16,15 @@ class Greeter {
     }
 
     stop() {
-        clearTimeout(this.timerToken);
+        clearInterval(this.timerToken);
     }
 
 }
 
 window.onload = () => {
-    var el = document.getElementById('content');
-    var greeter = new Greeter(el);
+    const el = document.getElementById('content')!;
+    const greeter = new Greeter(el);
     greeter.start();
 
 	
 };
-
-

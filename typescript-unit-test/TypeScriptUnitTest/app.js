@@ -1,8 +1,7 @@
 "use strict";
-/// <reference path="CalculationsTests.ts" />
-window.onload = function () {
-    var test = new tsUnit.Test(CalculationsTest);
-    var result = test.run();
+window.onload = () => {
+    const test = new tsUnit.Test(CalculationsTest);
+    const result = test.run();
     //結果を画面とコンソールに表示する
     test.showResults(document.getElementById("content"), result);
     console.log(result.errors.length === 0 ? "Test Passed" : "Test Failed");

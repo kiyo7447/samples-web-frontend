@@ -1,26 +1,24 @@
 "use strict";
-/// <reference path="_all.ts" />
 //http://qiita.com/zoetro/items/1aefa189cb54169f2cee
 var basic03;
 (function (basic03) {
-    var Customer = /** @class */ (function () {
-        function Customer() {
-        }
-        return Customer;
-    }());
+    class Customer {
+        name = "";
+        city = "";
+    }
     basic03.Customer = Customer;
-    var basic03_Controller = /** @class */ (function () {
-        function basic03_Controller($scope) {
+    class basic03_Controller {
+        $scope;
+        constructor($scope) {
             this.$scope = $scope;
             $scope.firstName = "John2";
             $scope.lastName = "Doe2";
-            $scope.getFullName = function () {
+            $scope.getFullName = () => {
                 return $scope.firstName + " " + $scope.lastName;
             };
             $scope.customers = [{ name: "abe2", city: "Yoshida" }, { name: "kiyo2", city: "Koshin" }];
         }
-        return basic03_Controller;
-    }());
+    }
     basic03.basic03_Controller = basic03_Controller;
 })(basic03 || (basic03 = {}));
 //https://docs.angularjs.org/tutorial/step_02

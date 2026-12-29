@@ -1,6 +1,3 @@
-/// <reference path="Scripts/tsUnit/tsUnit.ts" />
-/// <reference path="Calculations.ts" />
-
 //tsUnitは、このnamespaceがexportしたクラスのメソッドをテストとして実行する
 namespace CalculationsTest {
 	export class SimpleMathTests extends tsUnit.TestClass {

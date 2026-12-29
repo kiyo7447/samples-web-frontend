@@ -7,26 +7,24 @@ var genericSimple;
         return items[0];
     }
     genericSimple.first = first;
-    var Stack = /** @class */ (function () {
-        function Stack() {
-            this.items = [];
-        }
-        Stack.prototype.push = function (item) {
+    class Stack {
+        items = [];
+        push(item) {
             this.items.push(item);
-        };
-        Stack.prototype.pop = function () {
+        }
+        //空のときはundefinedを返す
+        pop() {
             return this.items.pop();
-        };
-        return Stack;
-    }());
+        }
+    }
     genericSimple.Stack = Stack;
 })(genericSimple || (genericSimple = {}));
-(function () {
-    var result = document.getElementById("result");
-    var stack = new genericSimple.Stack();
+(() => {
+    const result = document.getElementById("result");
+    const stack = new genericSimple.Stack();
     stack.push(1);
     stack.push(2);
     //stack.push("3");	//Stack<number>なので、コンパイルエラーになる
     result.textContent += "first: " + genericSimple.first(["a", "b"]).toUpperCase() + "\n";
-    result.textContent += "pop: " + stack.pop().toFixed(1) + "\n";
+    result.textContent += "pop: " + stack.pop()?.toFixed(1) + "\n";
 })();

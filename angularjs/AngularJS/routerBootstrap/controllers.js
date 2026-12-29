@@ -1,17 +1,17 @@
 "use strict";
 var Bootstrap;
 (function (Bootstrap) {
-    var MainCtrl = /** @class */ (function () {
-        function MainCtrl($scope, $http, $location, $window) {
+    class MainCtrl {
+        $scope;
+        constructor($scope, $http, $location, $window) {
             this.$scope = $scope;
-            $scope.go = function (path) {
+            $scope.go = (path) => {
                 $location.path(path);
             };
-            $scope.alert = function (msg) {
+            $scope.alert = (msg) => {
                 $window.alert(msg);
             };
         }
-        return MainCtrl;
-    }());
+    }
     Bootstrap.MainCtrl = MainCtrl;
 })(Bootstrap || (Bootstrap = {}));

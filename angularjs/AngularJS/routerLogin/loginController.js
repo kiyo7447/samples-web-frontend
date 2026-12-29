@@ -1,20 +1,16 @@
 "use strict";
-/// <reference path="../router.ts" />
-/// <reference path="../_all.ts" />
 var login;
 (function (login) {
-    var LoginController = /** @class */ (function () {
-        function LoginController($scope, $state, userService) {
+    class LoginController {
+        $scope;
+        constructor($scope, $state, userService) {
             this.$scope = $scope;
-            $scope.login = function () {
+            $scope.login = () => {
                 if (userService.login()) {
-                    $state.go("/home");
-                }
-                else {
+                    $state.go("home");
                 }
             };
         }
-        return LoginController;
-    }());
+    }
     login.LoginController = LoginController;
 })(login || (login = {}));

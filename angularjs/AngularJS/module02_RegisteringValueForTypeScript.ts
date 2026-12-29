@@ -1,5 +1,4 @@
-﻿/// <reference path="_all.ts" />
- //http://qiita.com/zoetro/items/1aefa189cb54169f2cee
+//http://qiita.com/zoetro/items/1aefa189cb54169f2cee
 
 namespace module02 {
 	export class CustomerStd {
@@ -28,11 +27,11 @@ namespace module02 {
 
 		getFullName(): string;
 
-		customer: any;
+		customer: CustomerStd;
 	}
 
 	export class module02_Controller {
-		constructor(private $scope: Ibasic03_Controller, Customer) {
+		constructor(private $scope: Ibasic03_Controller, Customer: CustomerStd) {
 			$scope.firstName = "John2";
 			$scope.lastName = "Doe2";
 
@@ -58,5 +57,3 @@ angular.module("main", [])
 	//クラスではなくインスタンスを登録する。クラスを渡すと、プロパティもgetFullName()も使えない
 	.value("Customer", new module02.CustomerStd())
 	.controller("SimpleController", module02.module02_Controller);
-
-

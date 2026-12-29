@@ -1,4 +1,3 @@
-﻿
 namespace Input {
 
 
@@ -12,4 +11,3 @@ namespace Input {
         }
     }
 }
- 

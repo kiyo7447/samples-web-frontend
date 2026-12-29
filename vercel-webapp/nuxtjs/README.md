@@ -1,19 +1,22 @@
-# Nuxt.js Example
+# Nuxt のサンプル
 
-This directory is a brief example of a [Nuxt.js](https://nuxtjs.org) app that can be deployed with Vercel and zero configuration.
+Vercelにそのままデプロイできる、[Nuxt](https://nuxt.com/) 4の最小構成です。
 
-## Deploy Your Own
+## 構成
 
-Deploy your own Nuxt.js project with Vercel.
+- `app/pages/index.vue`: 画面
+- `app/layouts/default.vue`: 共通のレイアウト
+- `app/components/Logo.vue`: ロゴのアニメーション
+- `public/`: そのまま配信するファイル
+- `nuxt.config.ts`: 設定
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/import/project?template=https://github.com/vercel/vercel/tree/main/examples/nuxtjs)
-
-_Live Example: https://nuxtjs.now-examples.vercel.app/_
-
-### How We Created This Example
-
-To get started with Nuxt.js deployed with Vercel, you can use the [Create-Nuxt-App CLI](https://www.npmjs.com/package/create-nuxt-app) to initialize the project:
+## 使い方
 
 ```shell
-$ npx create-nuxt-app my-app
+npm install
+npm run dev
 ```
+
+`npm run build` は、静的なHTMLを `.output/public` に生成します。
+
+`package.json` の `overrides` は、Nuxt 4.7.1が間接的に使う `tar` と `minimatch` を、脆弱性の修正版に差し替えるための指定です。Nuxt側が対応したら削除できます。

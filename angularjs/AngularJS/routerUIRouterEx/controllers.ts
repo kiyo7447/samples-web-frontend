@@ -1,4 +1,4 @@
-﻿namespace UIRouterEx {
+namespace UIRouterEx {
 	"use strict";
 	//メールのサンプルデータ
 	class Product {
@@ -16,7 +16,7 @@
 		price: number;
 	}
 
-	var contents: Product[] = [{
+	const contents: Product[] = [{
 		id: 0, title: "ほげほげ", description: "ほげ", price: 100
 		}, {
 			id: 1, title: "ふごふご", description: "ふご", price: 200
@@ -40,7 +40,7 @@
 		detail: Product;
 	}
 
-	interface IStateParams extends angular.ui.IStateParamsService {
+	interface IStateParams {
 		//ここの名前は、UIRouterに記載されている「:detail_id」と一致
 		detail_id: number;
 	}
@@ -53,5 +53,3 @@
         }
     }
 }
-
- 

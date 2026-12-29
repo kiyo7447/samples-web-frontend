@@ -1,4 +1,3 @@
-﻿
 namespace http {
 
 	export interface IHttpController extends ng.IScope {
@@ -15,7 +14,7 @@ namespace http {
 			$scope.data = null;
 
 			$scope.get = () => {
-				var uri = "http.json";
+				const uri = "http.json";
 				$http({
 					method: "GET",
 					url: uri
@@ -35,6 +34,3 @@ namespace http {
 }
 
 angular.module("app", []).controller("httpController", ["$scope", "$http", http.HttpController]);
-
-
- 

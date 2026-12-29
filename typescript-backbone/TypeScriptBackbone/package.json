@@ -1,0 +1,15 @@
+{
+  "name": "typescript-backbone-sample",
+  "version": "2.0.0",
+  "private": true,
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch"
+  },
+  "devDependencies": {
+    "@types/backbone": "^1.4.23",
+    "@types/jquery": "^4.0.1",
+    "@types/underscore": "^1.13.0",
+    "typescript": "^7.1.2"
+  }
+}

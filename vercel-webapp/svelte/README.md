@@ -1,38 +1,23 @@
-# Svelte Example
+# Svelte + サーバーレス関数のサンプル
 
-This directory is a brief example of a [Svelte](https://svelte.dev/) app with [Serverless Functions](https://vercel.com/docs/v2/serverless-functions/introduction) that can be deployed with Vercel and zero configuration.
+[Svelte](https://svelte.dev/) 5の画面から、Vercelの[サーバーレス関数](https://vercel.com/docs/functions)を呼び出すサンプルです。
 
-## Deploy Your Own
+## 構成
 
-Deploy your own Svelte project, along with Serverless Functions, with Vercel.
+- `src/App.svelte`: 画面
+- `api/date.ts`: 現在の日時を返すAPI（`/api/date`）
+- `vite.config.ts`: 開発サーバーの設定
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/import/project?template=https://github.com/vercel/vercel/tree/main/examples/svelte)
-
-_Live Example: https://svelte.now-examples.now.sh_
-
-### How We Created This Example
-
-To get started with Svelte, along with [Serverless Functions](https://vercel.com/docs/v2/serverless-functions/introduction), deployed with Vercel, you can use [degit](https://github.com/Rich-Harris/degit) to initialize the project:
+## 使い方
 
 ```shell
-$ npx degit sveltejs/template my-svelte-project
-```
-
-# Abe Memo
-
-## `npm run dev` で API が機能しない理由
-
-`npm run dev` は、`public/` の静的ファイルだけを配信します。`api/` のサーバーレス関数を実行するのはVercelなので、手元では [Vercel CLI](https://vercel.com/docs/cli) を使います。
-
-```shell
-npx vercel dev
-```
-
-## TypeScript の導入
-
-`scripts/setupTypeScript.js` を実行すると、TypeScript用の構成に変換されます。元に戻す機能はないため、先にコミットしてください。
-
-```shell
-node scripts/setupTypeScript.js
 npm install
+npm run dev
 ```
+
+- `npm run build`: `dist/` に出力
+- `npm run check`: 型の検査
+
+## Abe Memo
+
+以前は `npm run dev` でAPIが動きませんでした。`api/` の関数を実行するのはVercelで、開発サーバーは画面だけを配信していたためです。現在は `vite.config.ts` の `localApi` が `/api/date` を処理するため、手元でも動きます。APIを増やしたときは、`localApi` にも追加するか、`npx vercel dev` を使ってください。

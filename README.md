@@ -28,10 +28,11 @@ Webフロントエンドの技術を試したサンプルを、1つにまとめ�
 | `typescript-backbone` | [`TypeScriptBackbone/index.html`](./typescript-backbone/TypeScriptBackbone/index.html) |
 | `typescript-unit-test` | [`TypeScriptUnitTest/index.html`](./typescript-unit-test/TypeScriptUnitTest/index.html) |
 
-`angularjs-aspnet-mvc` はVisual Studio、`vercel-webapp` はNode.jsが必要です。環境や開き方は、各フォルダのREADMEを参照してください。
+`angularjs-aspnet-mvc` と、`angularjs` のサーバー側はVisual Studio、`vercel-webapp` はNode.jsが必要です。環境や開き方は、各フォルダのREADMEを参照してください。
 
 ## 補足
 
-- 多くは2014〜2017年に作成したもので、当時のバージョンのライブラリを使用しています。AngularJS、Bootstrap 3、Next.js 10、Nuxt 2はサポートが終了しているため、学習用としてご利用ください。
+- 多くは2014〜2017年に作成したもので、2026年12月に現行のライブラリへ更新しました。
+- AngularJSは、最終版の1.8.3でも開発が終了しており、修正されない脆弱性があります。学習用としてご利用ください。ASP.NET MVC 5も、新規の開発ではASP.NET Coreが推奨されています。
 - Windowsでクローンしたときに `Filename too long` と表示された場合は、`git config --global core.longpaths true` を設定するか、短いパスにクローンしてください。
 - 統合元のコミット履歴を引き継いでいます。フォルダを移したため、コミットIDは統合元と異なります。

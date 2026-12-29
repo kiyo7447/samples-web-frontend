@@ -8,30 +8,33 @@ var ServerAccess;
 (function (ServerAccess) {
     "use strict";
     //メールのサンプルデータ
-    var Product = /** @class */ (function () {
-        function Product(Id, Title, Description, Price) {
+    class Product {
+        constructor(Id, Title, Description, Price) {
             this.Id = Id;
             this.Title = Title;
             this.Description = Description;
             this.Price = Price;
         }
-        return Product;
-    }());
-    var ListController = /** @class */ (function () {
-        function ListController($scope, $http) {
+        Id;
+        Title;
+        Description;
+        Price;
+    }
+    class ListController {
+        $scope;
+        constructor($scope, $http) {
             this.$scope = $scope;
             $scope.statusMessage = "処理中";
             //一連の処理は$qを使うべき
-            $http.get("http://localhost:6243/Products").then(function (response) {
+            $http.get("http://localhost:6243/Products").then((response) => {
                 $scope.products = response.data;
                 $scope.statusMessage = null;
-            }, function (response) {
+            }, (response) => {
                 //サーバー（AngularJSServer）に接続できないときのstatusは0以下になる
                 $scope.errorMessage = "error status:" + response.status;
                 $scope.statusMessage = null;
             });
         }
-        return ListController;
-    }());
+    }
     ServerAccess.ListController = ListController;
 })(ServerAccess || (ServerAccess = {}));
