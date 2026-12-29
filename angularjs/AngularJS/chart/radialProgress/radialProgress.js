@@ -32,7 +32,9 @@ function radialProgress(parent) {
         __height = 300,
         _diameter,
         _label="",
-        _fontSize=10;
+        _fontSize=10,
+        _width,
+        _height;
 
 
     var _mouseClick;
@@ -43,10 +45,10 @@ function radialProgress(parent) {
 
     var  _currentArc= 0, _currentArc2= 0, _currentValue=0;
 
-    var _arc = d3.svg.arc()
+    var _arc = d3.arc()
         .startAngle(0 * (Math.PI/180)); //just radians
 
-    var _arc2 = d3.svg.arc()
+    var _arc2 = d3.arc()
         .startAngle(0 * (Math.PI/180))
         .endAngle(0); //just radians
 
@@ -61,7 +63,10 @@ function radialProgress(parent) {
             // Select the svg element, if it exists.
             var svg = d3.select(this).selectAll("svg").data([data]);
 
-            var enter = svg.enter().append("svg").attr("class","radial-svg").append("g");
+            // D3 v4以降は、追加した要素がsvgに自動では含まれないため、mergeする
+            var svgEnter = svg.enter().append("svg").attr("class","radial-svg");
+            var enter = svgEnter.append("g");
+            svg = svgEnter.merge(svg);
 
             measure();
 
@@ -96,22 +101,24 @@ function radialProgress(parent) {
             _arc.endAngle(_currentArc);
             enter.append("g").attr("class", "arcs");
             var path = svg.select(".arcs").selectAll(".arc").data(data);
-            path.enter().append("path")
+            path = path.enter().append("path")
                 .attr("class","arc")
                 .attr("transform", "translate(" + _width/2 + "," + _width/2 + ")")
-                .attr("d", _arc);
+                .attr("d", _arc)
+                .merge(path);
 
             //Another path in case we exceed 100%
             var path2 = svg.select(".arcs").selectAll(".arc2").data(data);
-            path2.enter().append("path")
+            path2 = path2.enter().append("path")
                 .attr("class","arc2")
                 .attr("transform", "translate(" + _width/2 + "," + _width/2 + ")")
-                .attr("d", _arc2);
+                .attr("d", _arc2)
+                .merge(path2);
 
 
             enter.append("g").attr("class", "labels");
             var label = svg.select(".labels").selectAll(".label").data(data);
-            label.enter().append("text")
+            label = label.enter().append("text")
                 .attr("class","label")
                 .attr("y",_width/2+_fontSize/3)
                 .attr("x",_width/2)
@@ -120,9 +127,9 @@ function radialProgress(parent) {
                 // .attr("x",(3*_fontSize/2))
                 .text(function (d) { return Math.round((_value-_minValue)/(_maxValue-_minValue)*100) + "%" })
                 .style("font-size",_fontSize+"px")
-                .on("click",onMouseClick);
+                .on("click",onMouseClick)
+                .merge(label);
 
-            path.exit().transition().duration(500).attr("x",1000).remove();
 
 
             layout(svg);

@@ -16,7 +16,7 @@
 
 	<!-- button sample -->
 	<p>
-	<button type="button" class="btn btn-default">Default</button>
+	<button type="button" class="btn btn-secondary">Default</button>
 	<button type="button" class="btn btn-primary">Primary</button>
 	<button type="button" class="btn btn-success">Success</button>
 	<button type="button" class="btn btn-info">Info</button>
@@ -28,20 +28,17 @@
 	<!-- button size -->
 	<p>
 	  <button type="button" class="btn btn-primary btn-lg">Large button</button>
-	  <button type="button" class="btn btn-default btn-lg">Large button</button>
+	  <button type="button" class="btn btn-secondary btn-lg">Large button</button>
 	</p>
 	<p>
 	  <button type="button" class="btn btn-primary">Default button</button>
-	  <button type="button" class="btn btn-default">Default button</button>
+	  <button type="button" class="btn btn-secondary">Default button</button>
 	</p>
 	<p>
 	  <button type="button" class="btn btn-primary btn-sm">Small button</button>
-	  <button type="button" class="btn btn-default btn-sm">Small button</button>
+	  <button type="button" class="btn btn-secondary btn-sm">Small button</button>
 	</p>
-	<p>
-	  <button type="button" class="btn btn-primary btn-xs">Extra small button</button>
-	  <button type="button" class="btn btn-default btn-xs">Extra small button</button>
-	</p>
+	<!-- 極小サイズ（btn-xs）は、Bootstrap 4で廃止された -->
 
 	<!-- grid -->
 	<div class="sample">
@@ -61,27 +58,27 @@
 	<!-- grid モバイル、タブレット、デスクトップでの見た目の違い -->
 	<div class="sample">
 	  <section class="container">
-	    <!-- TwitterBootstrapのグリッドシステムclass="row"で開始 -->
+	    <!-- Bootstrapのグリッドシステムclass="row"で開始 -->
 	    <div class="row">
 	      <!-- グリッドシステムとは：合計12分割 -->
-	      <div class="col-xs-6 col-sm-4 col-md-2" style="background-color: blue;">青色1</div>
-	      <div class="col-xs-6 col-sm-4 col-md-2" style="background-color: red;">赤色1</div>
-	      <div class="col-xs-6 col-sm-4 col-md-2" style="background-color: yellow;">黄色1</div>
-	      <div class="col-xs-6 col-sm-4 col-md-2" style="background-color: blue;">青色2</div>
-	      <div class="col-xs-6 col-sm-4 col-md-2" style="background-color: red;">赤色2</div>
-	      <div class="col-xs-6 col-sm-4 col-md-2" style="background-color: yellow;">黄色2</div>
+	      <div class="col-6 col-sm-4 col-md-2" style="background-color: blue;">青色1</div>
+	      <div class="col-6 col-sm-4 col-md-2" style="background-color: red;">赤色1</div>
+	      <div class="col-6 col-sm-4 col-md-2" style="background-color: yellow;">黄色1</div>
+	      <div class="col-6 col-sm-4 col-md-2" style="background-color: blue;">青色2</div>
+	      <div class="col-6 col-sm-4 col-md-2" style="background-color: red;">赤色2</div>
+	      <div class="col-6 col-sm-4 col-md-2" style="background-color: yellow;">黄色2</div>
 	    </div>
 	  </section>
 	</div>
 
-	<!-- grid サイズによって、表示非表示 -->
+	<!-- grid サイズによって、表示非表示。d-noneで隠し、d-sm-blockなどで「その幅以上」の表示を上書きする -->
 	<div class="sample">
 	<section class="container">
-	    <!-- TwitterBootstrapのグリッドシステムclass="row"で開始 -->
+	    <!-- Bootstrapのグリッドシステムclass="row"で開始 -->
 	    <div class="row">
 	      <!-- グリッドシステムとは：合計12分割 -->
-	      <div class="col-sm-2 hidden-xs" style="background-color: #269abc;">xsで非表示</div>
-	      <div class="col-sm-7 hidden-sm" style="background-color: #c7254e;">smで非表示</div>
+	      <div class="col-sm-2 d-none d-sm-block" style="background-color: #269abc;">576px未満で非表示</div>
+	      <div class="col-sm-7 d-block d-sm-none d-md-block" style="background-color: #c7254e;">576px以上768px未満で非表示</div>
 	      <div class="col-sm-3" style="background-color: #eb9316;">all表示</div>
 	    </div>
 	</section>
@@ -140,9 +137,9 @@
 	<div class="sample">
 	  <div  class="container">
 		<!-- 
-	    ↓padding値を通常の半分にする
+	    ↓padding値を通常より小さくする（table-sm）
 		-->
-	    <table class="table table-striped table-bordered table-hover table-condensed">
+	    <table class="table table-striped table-bordered table-hover table-sm">
 	    <thead>
 	      <tr>
 	        <th>#</th>
@@ -177,11 +174,11 @@
 
 
 	<!-- 
-    ↓行・セルごとに色を変える		active success warning danger info 
+    ↓行・セルごとに色を変える		table-active table-success table-warning table-danger table-info
 	-->
 	<div class="sample">
 	  <div  class="container">
-	    <table class="table table-striped table-bordered table-hover table-condensed">
+	    <table class="table table-striped table-bordered table-hover table-sm">
 	    <thead>
 	      <tr>
 	        <th>#</th>
@@ -192,31 +189,31 @@
 	    </thead>
 	    <tbody>
 	    	<!-- trにクラスを付けると行の色が変わる。セル（td）だけに付けることもできる -->
-	      <tr class="active">
+	      <tr class="table-active">
 	        <td>1</td>
 	        <td>Mark</td>
 	        <td>Otto</td>
 	        <td>@mdo</td>
 	      </tr>
-	      <tr class="success">
+	      <tr class="table-success">
 	      <td>2</td>
 	      <td>Jacob</td>
 	        <td>Thornton</td>
 	        <td>@fat</td>
 	      </tr>
-	      <tr class="warning">
+	      <tr class="table-warning">
 	        <td>3</td>
 	        <td>Larry</td>
 	        <td>the Bird</td>
 	        <td>@twitter</td>
 	      </tr>
-	      <tr class="danger">
+	      <tr class="table-danger">
 	        <td>3</td>
 	        <td>Larry</td>
 	        <td>the Bird</td>
 	        <td>@twitter</td>
 	      </tr>
-	      <tr class="info">
+	      <tr class="table-info">
 	        <td>3</td>
 	        <td>Larry</td>
 	        <td>the Bird</td>
@@ -230,17 +227,17 @@
 
 	<!-- image -->
 	<div class="container">
-	        <img src="img/html5-topper.png" class="img-responsive" alt="Responsive image">
+	        <img src="img/html5-topper.png" class="img-fluid" alt="Responsive image">
 	</div>
 
 	<!-- pタグ -->
 	<div class="sample">
 	<div>
-	    <p class="bg-primary">HTML5</p>
-	    <p class="bg-success">CSS3</p>
-	    <p class="bg-info">JavaScript</p>
-	    <p class="bg-warning">jQuery</p>
-	    <p class="bg-danger">Bootstrap</p>
+	    <p class="text-bg-primary">HTML5</p>
+	    <p class="text-bg-success">CSS3</p>
+	    <p class="text-bg-info">JavaScript</p>
+	    <p class="text-bg-warning">jQuery</p>
+	    <p class="text-bg-danger">Bootstrap</p>
 	</div>
 	</div>
 
@@ -250,27 +247,27 @@
 	<!-- Tabs -->
 	<div class="sample">
 	<ul class="nav nav-tabs">
-		<li class="active"><a href="#">Home</a></li>
-		<li><a href="#">Profile</a></li>
-		<li><a href="#">Messages</a></li>
+	  <li class="nav-item"><a class="nav-link active" aria-current="page" href="#">Home</a></li>
+	  <li class="nav-item"><a class="nav-link" href="#">Profile</a></li>
+	  <li class="nav-item"><a class="nav-link" href="#">Messages</a></li>
 	</ul>
 	</div>
 
 	<!-- Pills -->
 	<div class="sample">
 	<ul class="nav nav-pills">
-	  <li class="active"><a href="#">Home</a></li>
-	  <li><a href="#">Profile</a></li>
-	  <li><a href="#">Messages</a></li>
+	  <li class="nav-item"><a class="nav-link active" aria-current="page" href="#">Home</a></li>
+	  <li class="nav-item"><a class="nav-link" href="#">Profile</a></li>
+	  <li class="nav-item"><a class="nav-link" href="#">Messages</a></li>
 	</ul>
 	</div>
 
 	<!-- stacked -->
 	<div class="sample">
-	<ul class="nav nav-pills nav-stacked">
-	    <li class="active"><a href="#">Home</a></li>
-	    <li><a href="#">Profile</a></li>
-	    <li><a href="#">Messages</a></li>
+	<ul class="nav nav-pills flex-column">
+	  <li class="nav-item"><a class="nav-link active" aria-current="page" href="#">Home</a></li>
+	  <li class="nav-item"><a class="nav-link" href="#">Profile</a></li>
+	  <li class="nav-item"><a class="nav-link" href="#">Messages</a></li>
 	</ul>
 	</div>
 
@@ -278,26 +275,24 @@
 	<!-- Tabs -->
 	<div class="sample">
 	<ul class="nav nav-tabs nav-justified">
-		<li class="active"><a href="#">Home</a></li>
-		<li><a href="#">Profile</a></li>
-		<li><a href="#">Messages</a></li>
+	  <li class="nav-item"><a class="nav-link active" aria-current="page" href="#">Home</a></li>
+	  <li class="nav-item"><a class="nav-link" href="#">Profile</a></li>
+	  <li class="nav-item"><a class="nav-link" href="#">Messages</a></li>
 	</ul>
 	</div>
 
 	<!-- Pills -->
 	<div class="sample">
 	<ul class="nav nav-pills nav-justified">
-	  <li class="active"><a href="#">Home</a></li>
-	  <li><a href="#">Profile</a></li>
-	  <li><a href="#">Messages</a></li>
+	  <li class="nav-item"><a class="nav-link active" aria-current="page" href="#">Home</a></li>
+	  <li class="nav-item"><a class="nav-link" href="#">Profile</a></li>
+	  <li class="nav-item"><a class="nav-link" href="#">Messages</a></li>
 	</ul>
 	</div>
 
 
-    <!-- jQuery (necessary for Bootstrap's JavaScript plugins) -->
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.0/jquery.min.js"></script>
-    <!-- Include all compiled plugins (below), or include individual files as needed -->
-    <script src="js/bootstrap.min.js"></script>
+    <!-- Bootstrapの部品（ドロップダウンなど）を動かすJavaScript。Bootstrap 5ではjQueryは不要 -->
+    <script src="js/bootstrap.bundle.min.js"></script>
   </body>
 </html>
 

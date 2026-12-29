@@ -1,4 +1,4 @@
-﻿'use strict';
+'use strict';
 
 // Declares how the application should be bootstrapped. See: http://docs.angularjs.org/guide/module
 //angular.module('app', ['ui.router', 'app.filters', 'app.services', 'app.directives', 'app.controllers'])
@@ -49,7 +49,7 @@ angular.module('app')
 
     // Gets executed after the injector is created and are used to kickstart the application. Only instances and constants
     // can be injected here. This is to prevent further system configuration during application run time.
-    .run(['$templateCache', '$rootScope', '$state', '$stateParams', function ($templateCache, $rootScope, $state, $stateParams) {
+    .run(['$templateCache', '$rootScope', '$state', '$stateParams', '$transitions', function ($templateCache, $rootScope, $state, $stateParams, $transitions) {
 
         // <ui-view> contains a pre-rendered template for the current view
         // caching it will prevent a round-trip to a server at the first page load
@@ -60,10 +60,11 @@ angular.module('app')
         $rootScope.$state = $state;
         $rootScope.$stateParams = $stateParams;
 
-        $rootScope.$on('$stateChangeSuccess', function (event, toState) {
+        // UI Router 1.0で$stateChangeSuccessイベントが廃止されたため、$transitionsを使う
+        $transitions.onSuccess({}, function (transition) {
 
             // Sets the layout name, which can be used to display different layouts (header, footer etc.)
             // based on which page the user is located
-            $rootScope.layout = toState.layout;
+            $rootScope.layout = transition.to().layout;
         });
     }]);

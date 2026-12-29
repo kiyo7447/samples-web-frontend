@@ -1,4 +1,3 @@
-﻿
 namespace promise {
 
 	export interface IPromiseController extends ng.IScope {
@@ -11,7 +10,7 @@ namespace promise {
 
 		name2: string;
 		run(): void;
-		_aync(n: string): ng.IPromise<{}>;
+		_aync(n: string): ng.IPromise<string>;
 	}
 
 	export class PromiseController {
@@ -24,7 +23,7 @@ namespace promise {
 
 			$scope.run = () => {
 				console.log("run()1");
-				var promise = $scope._aync($scope.name2);
+				const promise = $scope._aync($scope.name2);
 				console.log("run()2");
 				promise.then(
 					//成功
@@ -53,7 +52,7 @@ namespace promise {
 
 			$scope._aync = (n: string) => {
 				console.log("_aync()1");
-				var deferred: ng.IDeferred<{}> = $q.defer();
+				const deferred: ng.IDeferred<string> = $q.defer();
 
 				//ここでは通知ができません。
 				deferred.notify("AsyncNoti1");	//これは意味が無い行となる
@@ -79,14 +78,6 @@ namespace promise {
 			if (n === undefined || n === null) return false;
 			return n.length < 10;
 		}
-		private async(n: string): ng.IPromise<void> {
-
-			//error $qが見つからない
-			//var deferred:ng.IPromise = $q;
-			
-			return null;
-		}
-
 	}
 }
 /*
@@ -103,5 +94,3 @@ _aync()	4
  */
 
 angular.module("app", []).controller("promiseController", ["$scope", "$q", "$timeout", "$http", promise.PromiseController]);
-
-

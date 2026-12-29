@@ -1,18 +1,14 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
-  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\TypeScript\Microsoft.TypeScript.Default.props" Condition="Exists('$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\TypeScript\Microsoft.TypeScript.Default.props')" />
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
     <ProjectGuid>{CEA23EB8-A50C-4A17-A10C-834DAA9A6BD1}</ProjectGuid>
     <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
     <OutputType>Library</OutputType>
     <OutputPath>bin</OutputPath>
-    <TargetFrameworkVersion>v4.5.1</TargetFrameworkVersion>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
     <DebugType>full</DebugType>
     <DebugSymbols>true</DebugSymbols>
-    <TypeScriptToolsVersion>1.4</TypeScriptToolsVersion>
-    <!-- .jsはtsconfig.jsonでコンパイル済み。Visual Studioでは再コンパイルしない -->
-    <TypeScriptCompileBlocked>true</TypeScriptCompileBlocked>
     <UseIISExpress>true</UseIISExpress>
     <IISExpressSSLPort />
     <IISExpressAnonymousAuthentication />
@@ -24,28 +20,17 @@
     <Content Include="angular1.2.2.js" />
     <Content Include="chart\dashBoard.html" />
     <Content Include="chart\radialProgress.html" />
-    <Content Include="chart\radialProgress\d3.min.js" />
     <Content Include="chart\radialProgress\radialProgress.js" />
     <Content Include="chart\radialProgress\style.css" />
     <Content Include="generic.html" />
     <Content Include="routerBootstrapMail\detail.html" />
     <Content Include="routerBootstrapMail\list.html" />
     <Content Include="routerBootstrap\bootstrap.html" />
-    <Content Include="Content\bootstrap-theme.css" />
-    <Content Include="Content\bootstrap-theme.min.css" />
     <Content Include="Content\bootstrap.css" />
     <Content Include="Content\bootstrap.min.css" />
-    <Content Include="Content\ui-bootstrap-csp.css" />
     <Content Include="cookies.html" />
     <Content Include="customFilter.html" />
-    <Content Include="fonts\glyphicons-halflings-regular.svg" />
     <Content Include="http.html" />
-    <Content Include="fonts\glyphicons-halflings-regular.woff2" />
-    <Content Include="fonts\glyphicons-halflings-regular.woff" />
-    <Content Include="fonts\glyphicons-halflings-regular.ttf" />
-    <Content Include="fonts\glyphicons-halflings-regular.eot" />
-    <Content Include="Content\bootstrap-theme.css.map" />
-    <Content Include="Content\bootstrap.css.map" />
     <None Include="http.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
@@ -78,18 +63,6 @@
     <Content Include="routerUIRouterEx\ReadMe.txt" />
     <Content Include="Scripts\angular-ui-router.js" />
     <Content Include="Scripts\angular-ui-router.min.js" />
-    <Content Include="Scripts\angular-ui\ui-bootstrap-tpls.js" />
-    <Content Include="Scripts\angular-ui\ui-bootstrap-tpls.min.js" />
-    <Content Include="Scripts\angular-ui\ui-bootstrap.js" />
-    <Content Include="Scripts\angular-ui\ui-bootstrap.min.js" />
-    <None Include="Scripts\jquery-1.9.1.intellisense.js" />
-    <Content Include="Scripts\bootstrap.js" />
-    <Content Include="Scripts\bootstrap.min.js" />
-    <Content Include="Scripts\jquery-1.9.1.js" />
-    <Content Include="Scripts\jquery-1.9.1.min.js" />
-    <Content Include="Scripts\npm.js" />
-    <Content Include="Scripts\underscore.js" />
-    <Content Include="Scripts\underscore.min.js" />
     <Content Include="storage.png" />
     <Content Include="Scripts\angular-animate.js" />
     <Content Include="Scripts\angular-animate.min.js" />
@@ -111,7 +84,6 @@
     <Content Include="Scripts\angular-route.min.js" />
     <Content Include="Scripts\angular-sanitize.js" />
     <Content Include="Scripts\angular-sanitize.min.js" />
-    <Content Include="Scripts\angular-scenario.js" />
     <Content Include="Scripts\angular-touch.js" />
     <Content Include="Scripts\angular-touch.min.js" />
     <Content Include="Scripts\angular.js" />
@@ -865,40 +837,26 @@
     <Content Include="web.config" />
   </ItemGroup>
   <ItemGroup>
-    <TypeScriptCompile Include="genericInheritance.ts" />
-    <TypeScriptCompile Include="genericSimple.ts" />
-    <TypeScriptCompile Include="routerBootstrapMail\controllers.ts" />
-    <TypeScriptCompile Include="routerBootstrap\controllers.ts" />
-    <TypeScriptCompile Include="http.ts" />
-    <TypeScriptCompile Include="inheritance.ts" />
-    <TypeScriptCompile Include="module02_RegisteringValueForTypeScript.ts" />
-    <TypeScriptCompile Include="basic03_ControllerForTypeScript.ts" />
-    <TypeScriptCompile Include="app.ts" />
-    <TypeScriptCompile Include="promise.ts" />
-    <TypeScriptCompile Include="router.ts" />
-    <TypeScriptCompile Include="routerAMail\controllers.ts" />
-    <TypeScriptCompile Include="routerInput\input.ts" />
-    <TypeScriptCompile Include="routerLogin\homeController.ts" />
-    <TypeScriptCompile Include="routerLogin\loginController.ts" />
-    <TypeScriptCompile Include="routerLogin\logoutController.ts" />
-    <TypeScriptCompile Include="routerMenu\controllers.ts" />
-    <TypeScriptCompile Include="routerServerAccess\controllers.ts" />
-    <TypeScriptCompile Include="routerUIRouterEx\controllers.ts" />
-    <TypeScriptCompile Include="Scripts\typings\angular-ui-router\angular-ui-router.d.ts" />
-    <TypeScriptCompile Include="Scripts\typings\angularjs\angular-animate.d.ts" />
-    <TypeScriptCompile Include="Scripts\typings\angularjs\angular-cookies.d.ts" />
-    <TypeScriptCompile Include="Scripts\typings\angularjs\angular-mocks.d.ts" />
-    <TypeScriptCompile Include="Scripts\typings\angularjs\angular-resource.d.ts" />
-    <TypeScriptCompile Include="Scripts\typings\angularjs\angular-route.d.ts" />
-    <TypeScriptCompile Include="Scripts\typings\angularjs\angular-sanitize.d.ts" />
-    <TypeScriptCompile Include="Scripts\typings\angularjs\angular.d.ts" />
-    <TypeScriptCompile Include="Scripts\typings\jquery\jquery.d.ts" />
-    <TypeScriptCompile Include="Scripts\typings\underscore\underscore.d.ts" />
-    <TypeScriptCompile Include="_all.ts" />
+    <None Include="genericInheritance.ts" />
+    <None Include="genericSimple.ts" />
+    <None Include="routerBootstrapMail\controllers.ts" />
+    <None Include="routerBootstrap\controllers.ts" />
+    <None Include="http.ts" />
+    <None Include="inheritance.ts" />
+    <None Include="module02_RegisteringValueForTypeScript.ts" />
+    <None Include="basic03_ControllerForTypeScript.ts" />
+    <None Include="app.ts" />
+    <None Include="promise.ts" />
+    <None Include="router.ts" />
+    <None Include="routerAMail\controllers.ts" />
+    <None Include="routerInput\input.ts" />
+    <None Include="routerLogin\homeController.ts" />
+    <None Include="routerLogin\loginController.ts" />
+    <None Include="routerMenu\controllers.ts" />
+    <None Include="routerServerAccess\controllers.ts" />
+    <None Include="routerUIRouterEx\controllers.ts" />
   </ItemGroup>
   <ItemGroup>
-    <Content Include="Scripts\version.json" />
-    <Content Include="Scripts\errors.json" />
     <Content Include="Scripts\angular-touch.min.js.map" />
     <Content Include="Scripts\angular-sanitize.min.js.map" />
     <Content Include="Scripts\angular-route.min.js.map" />
@@ -910,16 +868,38 @@
     <Content Include="Scripts\angular-aria.min.js.map" />
     <Content Include="Scripts\angular-animate.min.js.map" />
     <Content Include="Scripts\angular.min.js.map" />
-    <Content Include="packages.config" />
     <Content Include="Docs\AngularJS Hub -.url" />
-    <Content Include="Scripts\underscore.min.map" />
-    <Content Include="Scripts\jquery-1.9.1.min.map" />
     <None Include="web.Debug.config">
       <DependentUpon>web.config</DependentUpon>
     </None>
     <None Include="web.Release.config">
       <DependentUpon>web.config</DependentUpon>
     </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Scripts\d3.min.js" />
+    <Content Include="Scripts\ngStorage.js" />
+    <None Include="package-lock.json" />
+    <None Include="package.json" />
+    <Content Include="app.js" />
+    <Content Include="basic03_ControllerForTypeScript.js" />
+    <Content Include="genericInheritance.js" />
+    <Content Include="genericSimple.js" />
+    <Content Include="http.js" />
+    <Content Include="inheritance.js" />
+    <Content Include="module02_RegisteringValueForTypeScript.js" />
+    <Content Include="promise.js" />
+    <Content Include="router.js" />
+    <Content Include="routerAMail\controllers.js" />
+    <Content Include="routerBootstrap\controllers.js" />
+    <Content Include="routerBootstrapMail\controllers.js" />
+    <Content Include="routerInput\input.js" />
+    <Content Include="routerLogin\homeController.js" />
+    <Content Include="routerLogin\loginController.js" />
+    <Content Include="routerMenu\controllers.js" />
+    <Content Include="routerServerAccess\controllers.js" />
+    <Content Include="routerUIRouterEx\controllers.js" />
+    <None Include="tsconfig.json" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">12.0</VisualStudioVersion>
@@ -947,13 +927,4 @@
       </FlavorProperties>
     </VisualStudio>
   </ProjectExtensions>
-  <PropertyGroup Condition="'$(Configuration)' == 'Debug'">
-    <TypeScriptRemoveComments>false</TypeScriptRemoveComments>
-    <TypeScriptSourceMap>true</TypeScriptSourceMap>
-  </PropertyGroup>
-  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
-    <TypeScriptRemoveComments>true</TypeScriptRemoveComments>
-    <TypeScriptSourceMap>false</TypeScriptSourceMap>
-  </PropertyGroup>
-  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\TypeScript\Microsoft.TypeScript.targets" Condition="Exists('$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\TypeScript\Microsoft.TypeScript.targets')" />
 </Project>

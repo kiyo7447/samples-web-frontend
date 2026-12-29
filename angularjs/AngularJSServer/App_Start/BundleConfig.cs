@@ -1,30 +1,25 @@
-﻿using System.Web;
-using System.Web.Optimization;
+﻿using System.Web.Optimization;
 
 namespace AngularJSAndTypeScriptServer
 {
 	public class BundleConfig
 	{
-		// バンドルの詳細については、http://go.microsoft.com/fwlink/?LinkId=301862  を参照してください
+		// 同梱の圧縮機能（WebGrease）は、CSS変数やES2015以降の構文に対応していない。
+		// そのため、StyleBundleとScriptBundleは使わず、圧縮済みのファイルをBundleでまとめる
 		public static void RegisterBundles(BundleCollection bundles)
 		{
-			bundles.Add(new ScriptBundle("~/bundles/jquery").Include(
+			bundles.Add(new Bundle("~/bundles/jquery").Include(
 						"~/Scripts/jquery-{version}.js"));
 
-			bundles.Add(new ScriptBundle("~/bundles/jqueryval").Include(
-						"~/Scripts/jquery.validate*"));
+			bundles.Add(new Bundle("~/bundles/jqueryval").Include(
+						"~/Scripts/jquery.validate.min.js",
+						"~/Scripts/jquery.validate.unobtrusive.min.js"));
 
-			// 開発と学習には、Modernizr の開発バージョンを使用します。次に、実稼働の準備が
-			// できたら、http://modernizr.com にあるビルド ツールを使用して、必要なテストのみを選択します。
-			bundles.Add(new ScriptBundle("~/bundles/modernizr").Include(
-						"~/Scripts/modernizr-*"));
+			bundles.Add(new Bundle("~/bundles/bootstrap").Include(
+					  "~/Scripts/bootstrap.bundle.min.js"));
 
-			bundles.Add(new ScriptBundle("~/bundles/bootstrap").Include(
-					  "~/Scripts/bootstrap.js",
-					  "~/Scripts/respond.js"));
-
-			bundles.Add(new StyleBundle("~/Content/css").Include(
-					  "~/Content/bootstrap.css",
+			bundles.Add(new Bundle("~/Content/css").Include(
+					  "~/Content/bootstrap.min.css",
 					  "~/Content/site.css"));
 		}
 	}

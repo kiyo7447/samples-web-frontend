@@ -1,6 +1,6 @@
-﻿<div>
+<div>
 	<div>
-		<button type="button" class="btn btn-default">Default</button>
+		<button type="button" class="btn btn-secondary">Default</button>
 		<button type="button" class="btn btn-primary">Primary</button>
 		<button type="button" class="btn btn-success">Success</button>
 		<button type="button" class="btn btn-info">Info</button>
@@ -18,23 +18,18 @@
 				http://stackoverflow.com/questions/14201753/angular-js-how-when-to-use-ng-click-to-call-a-route
 				-->
 			<button type="button" class="btn btn-primary btn-lg" ng-click="go('/Menu')">Large button</button>
-			<button type="button" class="btn btn-default btn-lg" ng-click="alert('ok')">Large button</button>
+			<button type="button" class="btn btn-secondary btn-lg" ng-click="alert('ok')">Large button</button>
 		</p>
 		<p>
 			<button type="button" class="btn btn-primary" ng-click="count=count+1" ng-init="count=0">Default button</button>
-			<button type="button" class="btn btn-default">Default button</button>
+			<button type="button" class="btn btn-secondary">Default button</button>
 		</p>
 		<p>
-			<button type="button" class="btn btn-primary btn-sm" ng-click="$close()">Small button</button>
-			<button type="button" class="btn btn-default btn-sm">Small button</button>
+			<button type="button" class="btn btn-primary btn-sm">Small button</button>
+			<button type="button" class="btn btn-secondary btn-sm">Small button</button>
 		</p>
-		<p>
-			<button type="button" class="btn btn-primary btn-xs">Extra small button</button>
-			<button type="button" class="btn btn-default btn-xs">Extra small button</button>
-		</p>
-
 	</div>
 	<div>
-		<a href="#/">Menuへ戻る</a>
+		<a href="#!/Menu">Menuへ戻る</a>
 	</div>
 </div>

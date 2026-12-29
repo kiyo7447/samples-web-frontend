@@ -2,8 +2,8 @@
 var BMail;
 (function (BMail) {
     //メールのサンプルデータ
-    var Message = /** @class */ (function () {
-        function Message(id, sender, subject, date, recipients, message) {
+    class Message {
+        constructor(id, sender, subject, date, recipients, message) {
             this.id = id;
             this.sender = sender;
             this.subject = subject;
@@ -11,9 +11,14 @@ var BMail;
             this.recipients = recipients;
             this.message = message;
         }
-        return Message;
-    }());
-    var messages = [{
+        id;
+        sender;
+        subject;
+        date;
+        recipients;
+        message;
+    }
+    const messages = [{
             id: 0, sender: "japan@somecompany.com", subject: "ご無沙汰しております。",
             date: new Date("2013/12/7 12:32:00"), recipients: ["greg@somecompany.com", "abe@example.com"],
             message: "昼食をご一緒させてください。"
@@ -29,21 +34,22 @@ var BMail;
             message: "すみません、ペットのパイソンがかごから逃げ出していました。"
                 + "すばしっこい方ではないので、見かけたら教えて下さい。"
         }];
-    var ListController = /** @class */ (function () {
-        function ListController($scope) {
+    class ListController {
+        $scope;
+        constructor($scope) {
             this.$scope = $scope;
             $scope.messages = messages;
         }
-        return ListController;
-    }());
+    }
     BMail.ListController = ListController;
-    var DetailController = /** @class */ (function () {
-        function DetailController($scope, $stateParams) {
+    class DetailController {
+        $scope;
+        $stateParams;
+        constructor($scope, $stateParams) {
             this.$scope = $scope;
             this.$stateParams = $stateParams;
             $scope.message = messages[$stateParams.id];
         }
-        return DetailController;
-    }());
+    }
     BMail.DetailController = DetailController;
 })(BMail || (BMail = {}));

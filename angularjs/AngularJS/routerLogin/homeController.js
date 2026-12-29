@@ -1,15 +1,15 @@
 "use strict";
 var login;
 (function (login) {
-    var HomeController = /** @class */ (function () {
-        function HomeController($scope, $state, userService) {
+    class HomeController {
+        $scope;
+        constructor($scope, $state) {
             this.$scope = $scope;
-            $scope.logout = function () {
-                userService.logout();
-                $state.go("/login");
+            $scope.logout = () => {
+                //ログアウトの処理は、router.tsのlogoutで行う
+                $state.go("logout");
             };
         }
-        return HomeController;
-    }());
+    }
     login.HomeController = HomeController;
 })(login || (login = {}));

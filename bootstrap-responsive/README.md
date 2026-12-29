@@ -14,7 +14,8 @@ Bootstrapの使い方を段階的に試したHTMLのサンプルです。
 
 ## 環境
 
-- Bootstrap 3.1.1
+- Bootstrap 5.3（jQueryは不要）
+- `css/cerulean/` と `css/superhero/` は、Bootswatchのテーマです。HTMLの `css/bootstrap.min.css` を差し替えると、見た目を変えられます。
 
 ## 使い方
 

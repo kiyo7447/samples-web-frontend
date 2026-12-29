@@ -1,17 +1,17 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ja">
 <head>
     <meta charset="utf-8">
     <title>円形プログレス（D3.js）</title>
-    <script type="text/javascript" src="radialProgress/d3.min.js"></script>
-	<script type="text/javascript" src="radialProgress/radialProgress.js"></script>
+    <script src="../Scripts/d3.min.js"></script>
+	<script src="radialProgress/radialProgress.js"></script>
 
 	<link type="text/css" rel="stylesheet" href="radialProgress/style.css">
 
     <style>
 
         #test .arc2 {
-            stroke-weight:0.1;
+            stroke-width:0.1;
             fill: #3660b0;
         }
 
@@ -29,17 +29,17 @@
         }
 
         #div2 .arc {
-            stroke-weight: 0.1;
+            stroke-width: 0.1;
             fill: #f0a417;
         }
 
         #div2 .arc2 {
-            stroke-weight: 0.1;
+            stroke-width: 0.1;
             fill: #b00d08;
         }
 
         #div3 .arc {
-            stroke-weight: 0.1;
+            stroke-width: 0.1;
             fill: #1d871b;
         }
 
@@ -77,7 +77,7 @@
 
 
 
-<script language="JavaScript">
+<script>
 
     var div1=d3.select(document.getElementById('div1'));
     var div2=d3.select(document.getElementById('div2'));
@@ -173,15 +173,5 @@ FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
 OTHER DEALINGS IN THE SOFTWARE.
 */
 
-              ->
-
-
-
-
-
-
-
-<!--
 	http://www.brightpointinc.com/clients/brightpointinc.com/library/radialProgress/index.html?source=d3js
-
 -->

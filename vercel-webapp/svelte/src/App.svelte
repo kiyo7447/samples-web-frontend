@@ -1,10 +1,10 @@
-<script>
+<script lang="ts">
   import { onMount } from "svelte";
-  let date;
-  let error;
+
+  let date = $state("");
+  let error = $state("");
 
   onMount(async () => {
-    // /apiはVercelの機能のため、npm run devでは動かない（vercel devを使う）
     const res = await fetch("/api/date");
     if (res.ok) {
       date = await res.text();

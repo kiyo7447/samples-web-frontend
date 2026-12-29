@@ -11,8 +11,8 @@ CSSプリプロセッサーのLESSを、ASP.NETのWebプロジェクトで試し
 
 ## 環境
 
-- .NET Framework 4.5.1
-- Less.js
+- Less.js 4.9
+- .NET Framework 4.8（Webプロジェクト）
 
 ## 開き方
 

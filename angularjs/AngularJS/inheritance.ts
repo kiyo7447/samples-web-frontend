@@ -1,22 +1,20 @@
-﻿
-
-
-//基底クラスの拡張を無理やり実施
-//Cool!
+//組み込みのDateに、メソッドを追加する。
+//すべてのコードに影響するため、実際の開発では関数として用意するほうが安全
 interface Date {
 	toIntDate(): number;
 }
-class DateCommon {
-	toIntDate(): number {
-		var t: Date = <Date><any>this;
-		return parseInt(t.getFullYear() + ("0" + (t.getMonth() + 1)).slice(-2) + ("0" + t.getDate()).slice(-2), 10);
-		//return 123;
-	}
-}
 
-_.extend(Date.prototype, DateCommon.prototype);
-var d: Date = new Date();
-console.log(d.toIntDate());
+//classのメソッドは列挙されない（ES2015以降）ため、_.extend()やfor...inではコピーできない。
+//prototypeに直接定義する。
+Object.defineProperty(Date.prototype, "toIntDate", {
+	value: function (this: Date): number {
+		const month = String(this.getMonth() + 1).padStart(2, "0");
+		const day = String(this.getDate()).padStart(2, "0");
+		return Number(`${this.getFullYear()}${month}${day}`);
+	}
+});
+
+console.log(new Date().toIntDate());
 
 
 
@@ -42,5 +40,3 @@ namespace inheritance {
 }
 
 angular.module("app", []).controller("inheritanceController", inheritance.InheritanceController);
-
-

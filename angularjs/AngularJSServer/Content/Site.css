@@ -1,5 +1,5 @@
-﻿body {
-    padding-top: 50px;
+body {
+    padding-top: 70px;
     padding-bottom: 20px;
 }
 
@@ -9,15 +9,21 @@
     padding-right: 15px;
 }
 
-/* Override the default bootstrap behavior where horizontal description lists 
-   will truncate terms that are too long to fit in the left column 
-*/
-.dl-horizontal dt {
-    white-space: normal;
+/* 768px以上では、用語と説明を横に並べる */
+@media (min-width: 768px) {
+    .dl-horizontal {
+        display: grid;
+        grid-template-columns: 160px 1fr;
+        column-gap: 20px;
+    }
+
+    .dl-horizontal dt {
+        text-align: right;
+    }
 }
 
 /* Set width on the form input elements since they're 100% wide by default */
-input,
+input.form-control,
 select,
 textarea {
     max-width: 280px;

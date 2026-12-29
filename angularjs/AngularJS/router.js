@@ -1,171 +1,65 @@
 "use strict";
 var UNITE;
 (function (UNITE) {
-    //A-Mailのコアとなるサービスのモジュール
-    //http://b.denkizakana.com/2014/02/angularui-router.html
-    //	var aMailService: ng.IModule = angular.module("AMail", ["ngRoute"]);
-    //↓update ngRoute ⇒ UI-Router
-    var routerTestService = angular.module("AMail", ["ngLocale", "ui.router"]);
-    function emailRouteConfig($stateProvider, $urlRouterProvider, $locationProvider) {
-        //	function emailRouteConfig($stateProvider: ng.ui.IStateProvider, $urlRouterProvider: angular.ui.IUrlRouterProvider) {
-        //$locationProvider.html5Mode(true);
-        //これが動作している。文字を変えるとデフォルトのstateが変わるため。
-        $urlRouterProvider.otherwise('/Menu');
-        //
-        $stateProvider.
-            state("/Menu", {
-            url: "^/Menu",
-            templateUrl: "routerMenu/menu.html",
-            //controller: AMail.ListController
-            //↓この定義があるとログインしていないと表示できない。
-            //isLoginRequired:ture,
-        }).
-            state("/AMail", {
-            url: "^/AMail",
-            templateUrl: "routerAMail/list.html",
-            controller: AMail.ListController
-        }).
-            //詳細ビューではパラメータ付きのURLを指定います。
-            state("/AMail/:id", {
-            url: "^/AMail/:id",
-            templateUrl: "routerAMail/detail.html",
-            controller: AMail.DetailController
-        }).
-            //サーバアクセス
-            state("/ServerAccess", {
-            url: "^/ServerAccess",
-            templateUrl: "routerServerAccess/list.html",
-            controller: ServerAccess.ListController
-        }).
-            //UIRouterサンプル
-            state("UIルーターのlist", {
-            url: "^/UIRouterEx/list",
-            templateUrl: "routerUIRouterEx/list.html",
-            controller: UIRouterEx.ListCtrl
-        }).
-            //UIRouterサンプル
-            state("UIルータのdetail", {
-            url: "^/UIRouterEx/detail/:detail_id",
-            templateUrl: "routerUIRouterEx/detail.html",
-            controller: UIRouterEx.DetailCtrl
-        }).
-            //Inputサンプル
-            state("Inputサンプル", {
-            url: "^/Input",
-            templateUrl: "routerInput/input.html",
-            controller: Input.InputController
-        }).
-            //Bootstrapサンプル
-            state("Bootstrapのサンプル", {
-            url: "^/Bootstrap",
-            templateUrl: "routerBootstrap/bootstrap.html",
-            controller: Bootstrap.MainCtrl
-        }).
-            state("BMail/list", {
-            url: "^/BMail",
-            templateUrl: "routerBootstrapMail/list.html",
-            controller: BMail.ListController
-        }).
-            //詳細ビューではパラメータ付きのURLを指定います。
-            state("BMail/detail", {
-            url: "^/BMail/:id",
-            templateUrl: "routerBootstrapMail/detail.html",
-            controller: BMail.DetailController
-        }).
-            //
-            state("/home", {
-            url: "^/home",
-            templateUrl: "routerLogin/home.html",
-            controller: login.HomeController,
-            isLoginRequired: true
-        }).
-            //
-            state("/login", {
-            url: "^/login",
-            templateUrl: "routerLogin/login.html",
-            controller: login.LoginController
-        }).
-            //
-            state("/logout", {
-            url: "^/logout",
-            controller: login.LogoutController
-        });
-    }
-    ;
-    //}];
-    //A-Mailサービスルートを解釈できるようにするための設定
-    routerTestService.config(emailRouteConfig);
-    //骨格の参考
-    //http://qiita.com/ooharabucyou/items/65f52646d721da5b2032
-    //↓
-    //認証を非同期にしなければならない。
-    //http://liginc.co.jp/web/js/other-js/160349
-    var UserService = /** @class */ (function () {
-        function UserService() {
-            this._isLogin = false;
-        }
-        UserService.prototype.isLoggedIn = function () {
+    //ngRouteではなく、UI Routerを使う
+    const app = angular.module("AMail", ["ngLocale", "ui.router"]);
+    //認証を実際に行う場合は、サーバーへ問い合わせるため非同期になる
+    class UserService {
+        _isLogin = false;
+        isLoggedIn() {
             return this._isLogin;
-        };
-        UserService.prototype.login = function () {
+        }
+        login() {
             this._isLogin = true;
             return this._isLogin;
-        };
-        UserService.prototype.logout = function () {
+        }
+        logout() {
             this._isLogin = false;
-        };
-        return UserService;
-    }());
-    routerTestService.service("userService", UserService);
-    routerTestService.run(["$rootScope", "$state", "userService", function ($rootScope, $state, userService) {
-            $rootScope.$on("$stateChangeStart", function (e, toState, toParams, fromState, fromParams) {
-                if (toState.isLoginRequired) {
-                    if (!userService.isLoggedIn()) {
-                        $state.go("/login");
-                        //この一行がないとログイン画面へ遷移しません。
-                        e.preventDefault();
+        }
+    }
+    UNITE.UserService = UserService;
+    app.service("userService", UserService);
+    //URLとテンプレート、コントローラーの対応を指定する。
+    //AngularJS 1.6以降は、リンクの先頭が「#!/」になる（1.5以前は「#/」）
+    app.config(["$stateProvider", "$urlRouterProvider", ($stateProvider, $urlRouterProvider) => {
+            const states = [
+                { name: "menu", url: "/Menu", templateUrl: "routerMenu/menu.html" },
+                //メールの一覧と詳細。詳細では、URLにパラメーターを付ける
+                { name: "amailList", url: "/AMail", templateUrl: "routerAMail/list.html", controller: AMail.ListController },
+                { name: "amailDetail", url: "/AMail/:id", templateUrl: "routerAMail/detail.html", controller: AMail.DetailController },
+                //サーバーアクセス
+                { name: "serverAccess", url: "/ServerAccess", templateUrl: "routerServerAccess/list.html", controller: ServerAccess.ListController },
+                //UI Routerのサンプル
+                { name: "uiRouterList", url: "/UIRouterEx/list", templateUrl: "routerUIRouterEx/list.html", controller: UIRouterEx.ListCtrl },
+                { name: "uiRouterDetail", url: "/UIRouterEx/detail/:detail_id", templateUrl: "routerUIRouterEx/detail.html", controller: UIRouterEx.DetailCtrl },
+                //入力のサンプル
+                { name: "input", url: "/Input", templateUrl: "routerInput/input.html", controller: Input.InputController },
+                //Bootstrapのサンプル
+                { name: "bootstrap", url: "/Bootstrap", templateUrl: "routerBootstrap/bootstrap.html", controller: Bootstrap.MainCtrl },
+                { name: "bmailList", url: "/BMail", templateUrl: "routerBootstrapMail/list.html", controller: BMail.ListController },
+                { name: "bmailDetail", url: "/BMail/:id", templateUrl: "routerBootstrapMail/detail.html", controller: BMail.DetailController },
+                //ログインのサンプル
+                { name: "home", url: "/home", templateUrl: "routerLogin/home.html", controller: login.HomeController, isLoginRequired: true },
+                { name: "login", url: "/login", templateUrl: "routerLogin/login.html", controller: login.LoginController },
+                {
+                    name: "logout",
+                    url: "/logout",
+                    //画面を持たず、ログアウトしてからログイン画面へ移る
+                    redirectTo: (transition) => {
+                        transition.injector().get("userService").logout();
+                        return "login";
                     }
                 }
+            ];
+            states.forEach((state) => $stateProvider.state(state));
+            //どのURLにも一致しないときに表示する画面
+            $urlRouterProvider.otherwise("/Menu");
+        }]);
+    //UI Router 1.0で$stateChangeStartイベントが廃止されたため、$transitionsを使う
+    app.run(["$transitions", "userService", ($transitions, userService) => {
+            $transitions.onStart({ to: (state) => !!(state?.self).isLoginRequired }, (transition) => {
+                //別の画面を返すと、そちらへ遷移する
+                return userService.isLoggedIn() ? true : transition.router.stateService.target("login");
             });
         }]);
-    /*
-      
-    //これは動作した これをヒントに他を動作させた
-    aMailService.config(["$stateProvider", ($stateProvider:ng.ui.IStateProvider) => {
-        $stateProvider.state("menu", { url: "^/menu", templateUrl: "Menu/menu.html" });
-
-
-
-    }]);
-
-     */
-    //aMailService.config(($stateProvider: ng.ui.IStateProvider, $urlRouterProvider: angular.ui.IUrlRouterProvider, $locationProvider: ng.ILocationProvider) => { });
-    /*
-
-    //A-Mailのコアとなるサービスのモジュール
-    var aServerService: ng.IModule = angular.module("ServerAccess", ["ngRoute"]);
-
-    //URLとテンプレートそしてコントローラの対応関係を指定します。
-    //var emailRouteConfig = ["$routeProvider",
-    //    function emailRouteConfig($routeProvider) {
-
-    function serverRouteConfig($routeProvider) {
-
-        //
-        $routeProvider.
-        //サーバアクセス
-            when("/ServerAccess", {
-            templateUrl: "ServerAccess/list.html",
-            controller: ServerAccess.ListController
-        }).
-            otherwise({
-            redirectTo: "/"
-        });
-    };
-    //}];
-
-
-    //A-Mailサービスルートを解釈できるようにするための設定
-    aServerService.config(serverRouteConfig);
-    */
 })(UNITE || (UNITE = {}));

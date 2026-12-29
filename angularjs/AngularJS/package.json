@@ -1,0 +1,14 @@
+{
+  "name": "angularjs-samples",
+  "version": "2.0.0",
+  "private": true,
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch"
+  },
+  "devDependencies": {
+    "@types/angular": "^1.8.10",
+    "@uirouter/angularjs": "^1.1.2",
+    "typescript": "^7.1.2"
+  }
+}

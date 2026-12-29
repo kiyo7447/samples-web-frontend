@@ -16,8 +16,9 @@ namespace genericInheritance {
 			this.items.push(item);
 		}
 
-		findById(id: number): T {
-			return this.items.filter((item) => item.id === id)[0];
+		//見つからないときはundefinedを返す
+		findById(id: number): T | undefined {
+			return this.items.find((item) => item.id === id);
 		}
 	}
 
@@ -30,11 +31,11 @@ namespace genericInheritance {
 }
 
 (() => {
-	var repository = new genericInheritance.CustomerRepository();
+	const repository = new genericInheritance.CustomerRepository();
 	repository.add(new genericInheritance.Customer(1, "abe"));
 	repository.add(new genericInheritance.Customer(2, "kiyo"));
 
-	var result = document.getElementById("result");
-	result.textContent += "findById(2): " + repository.findById(2).name + "\n";
+	const result = document.getElementById("result")!;
+	result.textContent += "findById(2): " + repository.findById(2)?.name + "\n";
 	result.textContent += "names: " + repository.names().join(", ") + "\n";
 })();

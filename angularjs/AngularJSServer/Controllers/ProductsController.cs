@@ -12,14 +12,24 @@ namespace AngularJSAndTypeScriptServer.Controllers
 {
     public class ProductsController : Controller
     {
-		MasterContext _master = new MasterContext();
+		private readonly MasterContext _master = new MasterContext();
+
 		// GET: Products
         public ActionResult Index()
         {
 			Debug.WriteLine("getProducts();");
 			//画面側（AngularJSプロジェクト）は別のポートで動くため、CORSの許可が必要
 			Response.AppendHeader("Access-Control-Allow-Origin", "*");
-			return Json(_master.Products, JsonRequestBehavior.AllowGet);
+			return Json(_master.Products.ToList(), JsonRequestBehavior.AllowGet);
         }
+
+		protected override void Dispose(bool disposing)
+		{
+			if (disposing)
+			{
+				_master.Dispose();
+			}
+			base.Dispose(disposing);
+		}
     }
 }

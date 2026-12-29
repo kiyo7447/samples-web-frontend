@@ -1,5 +1,3 @@
-﻿/// <reference path="Scripts/typings/unitepos/unitepos.d.ts" />
-
 /*
 
 HTML1300: ナビゲーションが発生しました。
@@ -30,6 +28,14 @@ Address.constructor1
 Address.constructor2
 
  */
+interface IValidationError {
+	attr: string;
+	message: string;
+}
+
+//backbone.localStorage.jsには型定義がないため、anyとして取り出す
+const LocalStorage = (Backbone as any).LocalStorage;
+
 class ModelBase extends Backbone.Model {
 
 	defaults() {
@@ -39,13 +45,14 @@ class ModelBase extends Backbone.Model {
 		};
 	}
 
-	constructor(options?) {
+	//optionsには、コレクションから作るときのcollectionやvalidateが入る。親に渡さないと、保存や検証が正しく動かない
+	constructor(attributes?: any, options?: any) {
 		console.log("ModelBase.constructor1");
-		super(options);
+		super(attributes, options);
 		console.log("ModelBase.constructor2");
 	}
 
-	initialize(model) {
+	initialize(model?: any) {
 		console.log("ModelBase.initialize1");
 		//
 		console.log("ModelBase.initialize2");
@@ -67,13 +74,13 @@ class ModelCommon extends ModelBase {
 		}, _.result(ModelBase.prototype,"defaults"));
 	}
 
-	constructor(options?) {
+	constructor(attributes?: any, options?: any) {
 		console.log("ModelCommon.constructor1");
-		super(options);
+		super(attributes, options);
 		console.log("ModelCommon.constructor2");
 	}
 
-	initialize(model) {
+	initialize(model?: any) {
 		console.log("ModelCommon.initialize1");
 		super.initialize(model);
 		console.log("ModelCommon.initialize2");
@@ -106,9 +113,9 @@ class Address extends ModelCommon {
 	}
 
 	//初期化
-	constructor(options?) {
+	constructor(attributes?: any, options?: any) {
 		console.log("Address.constructor1");
-		super(options);
+		super(attributes, options);
 		if (!this.get("name")) {
 			this.set({ name: this.defaults().name });
 		}
@@ -121,7 +128,7 @@ class Address extends ModelCommon {
 		console.log("Address.constructor2");
 	}
 
-	initialize(model) {
+	initialize(model?: any) {
 		console.log("Address.initialize1");
 		super.initialize(model);
 		console.log("Address.initialize2");
@@ -130,10 +137,10 @@ class Address extends ModelCommon {
 	
 	//バリデーション
 	//http://qiita.com/yuku_t/items/cdffdff4ddb74747be7e
-	validate(attributes) {
-		var errors = [];
+	validate(attributes: any) {
+		const errors: IValidationError[] = [];
 
-		var name = attributes.name;
+		const name = attributes.name;
 		if (!name || name === this.defaults().name) {
 			//return "Error!";
 			errors.push({ attr:"name", message:"入力値が空です。"});
@@ -151,26 +158,26 @@ class AddressCollection extends Backbone.Collection<Address>
 	model = Address;
 		
 	//addressbook-sampleというキーでlocalStorageを使う
-	localStorage = new Store("addressbook-sample");
+	localStorage = new LocalStorage("addressbook-sample");
 
 }
 
 
 
-var g_Addresses = new AddressCollection();
+const g_Addresses = new AddressCollection();
 
 //エラーメッセージを表示する。空の配列を渡すと消える。
 //#msgはAddressViewの要素（li）の外にあるため、this.$("#msg")では見つからず、$("#msg")で探す。
-function showMessage(errors: { attr: string; message: string; }[]) {
+function showMessage(errors: IValidationError[]) {
 	$("#msg").text(_.pluck(errors, "message").join(" "));
 }
 
-class AddressView extends Backbone.View {
-	
-	model: Address;
-	input: JQuery;
+class AddressView extends Backbone.View<Address> {
 
-	constructor(options?) {
+	//declareを付けないと、super()が設定した値がundefinedで上書きされる（ES2022のクラスフィールド）
+	declare model: Address;
+
+	constructor(options?: any) {
 		//Backbone.Viewは、コンストラクターの中で要素の作成とイベントの登録を行う。
 		//super()より前にthisは使えないため、オプションとして渡す。
 		super(_.extend({
@@ -181,34 +188,34 @@ class AddressView extends Backbone.View {
 			}
 		}, options));
 
-		this.model.bind("change", this._render, this);
-		this.model.bind("destroy", this.remove, this);
-
-		this.model.bind("invalid", this._renderMessage, this);
+		//listenToで登録すると、remove()のときに自動で解除される
+		this.listenTo(this.model, "change", this._render);
+		this.listenTo(this.model, "destroy", this.remove);
+		this.listenTo(this.model, "invalid", this._renderMessage);
 	}
 
 
 	_render() {
 		//名前はtext()で入れる。HTMLとして解釈されないため、タグを入力されても安全
-		var name = $('<label class="name"></label>').text(this.model.get("name"));
-		var button = $('<button class="delete">Delete</button>');
+		const name = $('<label class="name"></label>').text(this.model.get("name"));
+		const button = $('<button class="delete">Delete</button>');
 		this.$el.empty().append(name).append(button);
 		return this;
 	}
 
 	//検証に失敗したとき（invalidイベント）に呼ばれる
-	_renderMessage(model, errors) {
+	_renderMessage(model: Address, errors: IValidationError[]) {
 		showMessage(errors);
 	}
 
 	_rename() {
-		var newName = window.prompt("新しい名前を入力してください。", this.model.get("name"));
+		const newName = window.prompt("新しい名前を入力してください。", this.model.get("name"));
 		//キャンセルするとnullが返る
 		if (newName === null) return;
 
 		showMessage([]);
 		//saveはvalidateを呼び、失敗すると保存せずにfalseを返す
-		this.model.save("name", newName);
+		this.model.save({ name: newName });
 	}
 
 	_clear() {
@@ -218,31 +225,28 @@ class AddressView extends Backbone.View {
 
 class AppView extends Backbone.View {
 
-	events = {
-		"keypress #new-address": "_keyPress",
-		"click #delete-all": "_deleteAll"
-	};
 	input: JQuery;
-	model: Address;				
 
-	constructor(options?) {
-		super(options);
-
-		//this.model = options.model;
-		
-		this.setElement($("#app"), true);
+	constructor(options?: any) {
+		super(_.extend({
+			el: "#app",
+			events: {
+				"keydown #new-address": "_keyDown",
+				"click #delete-all": "_deleteAll"
+			}
+		}, options));
 		this.input = this.$("#new-address");
 
-		g_Addresses.bind("add", this._add, this);
-		g_Addresses.bind("reset", this._addAll, this);
-		g_Addresses.bind("invalid", (collection, errors) => showMessage(errors));
+		this.listenTo(g_Addresses, "add", this._add);
+		this.listenTo(g_Addresses, "reset", this._addAll);
+		this.listenTo(g_Addresses, "invalid", (_collection: AddressCollection, errors: IValidationError[]) => showMessage(errors));
 		g_Addresses.fetch();
 
 
 	}
 
 	_add(address:Address) {
-		var view: AddressView = new AddressView({ model: address });
+		const view: AddressView = new AddressView({ model: address });
 		this.$("#list").append(view._render().el);
 	}
 
@@ -252,8 +256,9 @@ class AppView extends Backbone.View {
 		g_Addresses.each((address) => this._add(address));
 	}
 
-	_keyPress(e) {
-		if (e.keyCode === 13) {
+	_keyDown(e: JQuery.KeyDownEvent) {
+		//日本語入力の確定に使ったEnterキーは無視する
+		if (e.key === "Enter" && !e.originalEvent?.isComposing) {
 			//Enterキーが押されたらモデルを追加する
 			//createは既定では検証しないため、validateを指定する。失敗するとfalseを返す
 			showMessage([]);
@@ -263,16 +268,14 @@ class AppView extends Backbone.View {
 		}
 	}
 
-	_deleteAll(e) {
-		var address: Address;
-		while (address = g_Addresses.first()) {
-			address.destroy();
-		}
+	_deleteAll() {
+		//destroyするとコレクションからも消えるため、複製してから順に消す
+		g_Addresses.toArray().forEach((address) => address.destroy());
 	}
 }
 
 $(() => {
 
-	new AppView({ model: g_Addresses });
+	new AppView();
 
 });

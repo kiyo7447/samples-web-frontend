@@ -1,4 +1,4 @@
-﻿namespace BMail {
+namespace BMail {
 
 	//メールのサンプルデータ
 	class Message {
@@ -20,7 +20,7 @@
 		message: string;
 	}
 
-	var messages: Message[] = [{
+	const messages: Message[] = [{
 		id: 0, sender: "japan@somecompany.com", subject: "ご無沙汰しております。",
 		date: new Date("2013/12/7 12:32:00"), recipients: ["greg@somecompany.com", "abe@example.com"],
 		message: "昼食をご一緒させてください。"
@@ -40,7 +40,7 @@
 
 
 	/*
-	var messages = {
+	const messages = {
 			id: 0, sender: "japan@somecompany.com", subject: "ご無沙汰しております。",
 			date: "2013/12/7 12:32:00", recipients: ["greg@somecompany.com"],
 			message: "昼食をご一緒させてください。"
@@ -88,7 +88,7 @@
 		message: Message;
 	}
 
-	interface ISateParams extends angular.ui.IStateParamsService {
+	interface ISateParams {
 		id: number;
 	}
 

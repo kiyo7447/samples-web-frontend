@@ -1,4 +1,3 @@
-﻿
 namespace Menu {
 
 	//メールのサンプルデータ
@@ -20,8 +19,8 @@ namespace Menu {
 
     interface IListScope extends ng.IScope {
         products: Product[];
-		errorMessage: string;
-		statusMessage: string;
+		errorMessage: string | null;
+		statusMessage: string | null;
     }
 
 	export class ListController {

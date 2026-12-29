@@ -12,19 +12,20 @@ namespace genericSimple {
 			this.items.push(item);
 		}
 
-		pop(): T {
+		//空のときはundefinedを返す
+		pop(): T | undefined {
 			return this.items.pop();
 		}
 	}
 }
 
 (() => {
-	var result = document.getElementById("result");
-	var stack = new genericSimple.Stack<number>();
+	const result = document.getElementById("result")!;
+	const stack = new genericSimple.Stack<number>();
 	stack.push(1);
 	stack.push(2);
 	//stack.push("3");	//Stack<number>なので、コンパイルエラーになる
 
 	result.textContent += "first: " + genericSimple.first(["a", "b"]).toUpperCase() + "\n";
-	result.textContent += "pop: " + stack.pop().toFixed(1) + "\n";
+	result.textContent += "pop: " + stack.pop()?.toFixed(1) + "\n";
 })();

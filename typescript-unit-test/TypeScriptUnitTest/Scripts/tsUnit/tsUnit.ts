@@ -1,4 +1,18 @@
+// @ts-nocheck 外部のライブラリ（tsUnit 1.8.0）のため、型の検査を省く
+// 元のコードからの変更点: ES2015以降のクラスのメソッドはfor...inで列挙されないため、getMemberNamesで集める
 namespace tsUnit {
+    function getMemberNames(target: any): string[] {
+        var names: string[] = [];
+        for (var o = target; o && o !== Object.prototype; o = Object.getPrototypeOf(o)) {
+            Object.getOwnPropertyNames(o).forEach(function (name) {
+                if (name !== 'constructor' && names.indexOf(name) < 0) {
+                    names.push(name);
+                }
+            });
+        }
+        return names;
+    }
+
     export class Test {
         private tests: TestDefintion[] = [];
         private testRunLimiter: TestRunLimiter;
@@ -37,7 +51,7 @@ namespace tsUnit {
                     continue;
                 }
 
-                for (var unitTestName in testClass) {
+                for (var unitTestName of getMemberNames(testClass)) {
                     if (this.isReservedFunctionName(unitTestName)
                         || (typeof dynamicTestClass[unitTestName] !== 'function')
                         || (testRunLimiter && !testRunLimiter.isTestActive(unitTestName))) {
@@ -105,12 +119,7 @@ namespace tsUnit {
         }
 
         private isReservedFunctionName(functionName: string): boolean {
-            for (var prop in this.reservedMethodNameContainer) {
-                if (prop === functionName) {
-                    return true;
-                }
-            }
-            return false;
+            return getMemberNames(this.reservedMethodNameContainer).indexOf(functionName) >= 0;
         }
 
         private runSingleTest(testResult: TestResult, testClass: TestClass, unitTestName: string, testsGroupName: string, parameters: any[][]= null, parameterSetIndex: number = null) {

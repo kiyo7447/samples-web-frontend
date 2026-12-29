@@ -1,20 +1,16 @@
-﻿namespace login {
+namespace login {
 
 	export interface IHomeScope extends ng.IScope {
 		logout():void ;
 	}
 
 	export class HomeController {
-		constructor(private $scope: IHomeScope, $state: ng.ui.IStateService, userService) {
+		constructor(private $scope: IHomeScope, $state: import("@uirouter/angularjs").StateService) {
 
 			$scope.logout = () => {
-				userService.logout();
-				$state.go("/login");
-				
+				//ログアウトの処理は、router.tsのlogoutで行う
+				$state.go("logout");
 			}
 		}
 	}
 }
-
-
-

@@ -14,8 +14,10 @@ AngularJSの機能を、1機能1ページで試したサンプル集です。一
 
 ## 環境
 
-- .NET Framework 4.5.1
-- AngularJS / TypeScript / ASP.NET MVC / ASP.NET Web API
+- 画面側: AngularJS 1.8.3（最終版）/ UI Router 1.1 / Bootstrap 5.3 / D3.js 7 / TypeScript 7
+- サーバー側: .NET Framework 4.8 / ASP.NET MVC 5.3 / ASP.NET Web API 5.3 / Entity Framework 6.5
+
+サーバー側のパッケージは、Visual Studioでのビルド時にNuGetから復元されます。
 
 ## 開き方
 
@@ -27,10 +29,10 @@ Visual Studioを使う場合は次のとおりです。
 
 ## TypeScriptのコンパイル
 
-`.js` はコンパイル済みです。`.ts` を変更したときは、TypeScript 6でコンパイルします。
+`.js` はコンパイル済みです。`.ts` を変更したときは、Node.jsを入れて次のコマンドでコンパイルします。型定義も一緒に入ります。
 
 ```shell
-npx -p typescript@6 tsc -p AngularJS
+cd AngularJS
+npm install
+npm run build
 ```
-
-`ignoreDeprecations` の指定はTypeScript 6用です。5以前では `tsconfig.json` から削除してください。

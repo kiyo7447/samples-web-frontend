@@ -24,9 +24,11 @@ AngularJSとASP.NET MVC 5のルーティングを組み合わせたWebアプリ�
 
 ## 環境
 
-- .NET Framework 4.5.1
-- ASP.NET MVC 5 / AngularJS / UI Router / Bootstrap / Jasmine
+- .NET Framework 4.8 / ASP.NET MVC 5.3
+- AngularJS 1.8.3（最終版）/ UI Router 1.1 / Bootstrap 5.3 / jQuery 3.8 / Jasmine 7.1
+
+AngularJSはjQuery 4に対応していないため、jQueryは3系を使っています。
 
 ## 開き方
 
-`AngularJS+ASP.NETMVC.sln` をVisual Studioで開きます。
+`AngularJS+ASP.NETMVC.sln` をVisual Studioで開きます。パッケージは、ビルド時にNuGetから復元されます。

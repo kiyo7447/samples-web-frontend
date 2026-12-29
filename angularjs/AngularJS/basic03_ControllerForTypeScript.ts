@@ -1,10 +1,9 @@
-﻿/// <reference path="_all.ts" />
- //http://qiita.com/zoetro/items/1aefa189cb54169f2cee
+//http://qiita.com/zoetro/items/1aefa189cb54169f2cee
 
 namespace basic03 {
 	export class Customer {
-		name: string;
-		city: string;
+		name = "";
+		city = "";
 	}
 
 	export interface Ibasic03_Controller extends ng.IScope {
@@ -32,8 +31,15 @@ namespace basic03 {
 }
 
 
+interface ISimpleScope extends ng.IScope {
+	firstName: string;
+	lastName: string;
+	customers: basic03.Customer[];
+	getFullName(): string;
+}
+
 //https://docs.angularjs.org/tutorial/step_02
-angular.module("main", []).controller("simpleController", function ($scope) {
+angular.module("main", []).controller("simpleController", function ($scope: ISimpleScope) {
 	// Initialize the model variables
 	$scope.firstName = "John";
 	$scope.lastName = "Doe";
@@ -48,4 +54,3 @@ angular.module("main", []).controller("simpleController", function ($scope) {
 
 
 //http://jsfiddle.net/colllin/aQHpb/
-

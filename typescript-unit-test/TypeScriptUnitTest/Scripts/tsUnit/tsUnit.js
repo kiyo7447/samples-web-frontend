@@ -1,29 +1,24 @@
 "use strict";
-var __extends = (this && this.__extends) || (function () {
-    var extendStatics = function (d, b) {
-        extendStatics = Object.setPrototypeOf ||
-            ({ __proto__: [] } instanceof Array && function (d, b) { d.__proto__ = b; }) ||
-            function (d, b) { for (var p in b) if (Object.prototype.hasOwnProperty.call(b, p)) d[p] = b[p]; };
-        return extendStatics(d, b);
-    };
-    return function (d, b) {
-        if (typeof b !== "function" && b !== null)
-            throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics(d, b);
-        function __() { this.constructor = d; }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
-    };
-})();
+// @ts-nocheck 外部のライブラリ（tsUnit 1.8.0）のため、型の検査を省く
+// 元のコードからの変更点: ES2015以降のクラスのメソッドはfor...inで列挙されないため、getMemberNamesで集める
 var tsUnit;
 (function (tsUnit) {
-    var Test = /** @class */ (function () {
-        function Test() {
-            var testModules = [];
-            for (var _i = 0; _i < arguments.length; _i++) {
-                testModules[_i] = arguments[_i];
-            }
-            this.tests = [];
-            this.reservedMethodNameContainer = new TestClass();
+    function getMemberNames(target) {
+        var names = [];
+        for (var o = target; o && o !== Object.prototype; o = Object.getPrototypeOf(o)) {
+            Object.getOwnPropertyNames(o).forEach(function (name) {
+                if (name !== 'constructor' && names.indexOf(name) < 0) {
+                    names.push(name);
+                }
+            });
+        }
+        return names;
+    }
+    class Test {
+        tests = [];
+        testRunLimiter;
+        reservedMethodNameContainer = new TestClass();
+        constructor(...testModules) {
             this.createTestLimiter();
             for (var i = 0; i < testModules.length; i++) {
                 var testModule = testModules[i];
@@ -32,12 +27,10 @@ var tsUnit;
                 }
             }
         }
-        Test.prototype.addTestClass = function (testClass, name) {
-            if (name === void 0) { name = 'Tests'; }
+        addTestClass(testClass, name = 'Tests') {
             this.tests.push(new TestDefintion(testClass, name));
-        };
-        Test.prototype.run = function (testRunLimiter) {
-            if (testRunLimiter === void 0) { testRunLimiter = null; }
+        }
+        run(testRunLimiter = null) {
             var parameters = null;
             var testContext = new TestContext();
             var testResult = new TestResult();
@@ -51,7 +44,7 @@ var tsUnit;
                 if (testRunLimiter && !testRunLimiter.isTestsGroupActive(testsGroupName)) {
                     continue;
                 }
-                for (var unitTestName in testClass) {
+                for (var unitTestName of getMemberNames(testClass)) {
                     if (this.isReservedFunctionName(unitTestName)
                         || (typeof dynamicTestClass[unitTestName] !== 'function')
                         || (testRunLimiter && !testRunLimiter.isTestActive(unitTestName))) {
@@ -72,8 +65,8 @@ var tsUnit;
                 }
             }
             return testResult;
-        };
-        Test.prototype.showResults = function (target, result) {
+        }
+        showResults(target, result) {
             var template = '<article>' +
                 '<h1>' + this.getTestResult(result) + '</h1>' +
                 '<p>' + this.getTestSummary(result) + '</p>' +
@@ -89,8 +82,8 @@ var tsUnit;
                 '</article>' +
                 this.testRunLimiter.getLimitCleaner();
             target.innerHTML = template;
-        };
-        Test.prototype.getTapResults = function (result) {
+        }
+        getTapResults(result) {
             var newLine = '\r\n';
             var template = '1..' + (result.passes.length + result.errors.length).toString() + newLine;
             for (var i = 0; i < result.errors.length; i++) {
@@ -100,26 +93,19 @@ var tsUnit;
                 template += 'ok ' + result.passes[i].testName + newLine;
             }
             return template;
-        };
-        Test.prototype.createTestLimiter = function () {
+        }
+        createTestLimiter() {
             try {
                 if (typeof window !== 'undefined') {
                     this.testRunLimiter = new TestRunLimiter();
                 }
             }
             catch (ex) { }
-        };
-        Test.prototype.isReservedFunctionName = function (functionName) {
-            for (var prop in this.reservedMethodNameContainer) {
-                if (prop === functionName) {
-                    return true;
-                }
-            }
-            return false;
-        };
-        Test.prototype.runSingleTest = function (testResult, testClass, unitTestName, testsGroupName, parameters, parameterSetIndex) {
-            if (parameters === void 0) { parameters = null; }
-            if (parameterSetIndex === void 0) { parameterSetIndex = null; }
+        }
+        isReservedFunctionName(functionName) {
+            return getMemberNames(this.reservedMethodNameContainer).indexOf(functionName) >= 0;
+        }
+        runSingleTest(testResult, testClass, unitTestName, testsGroupName, parameters = null, parameterSetIndex = null) {
             if (typeof testClass['setUp'] === 'function') {
                 testClass['setUp']();
             }
@@ -135,16 +121,16 @@ var tsUnit;
             if (typeof testClass['tearDown'] === 'function') {
                 testClass['tearDown']();
             }
-        };
-        Test.prototype.getTestResult = function (result) {
+        }
+        getTestResult(result) {
             return result.errors.length === 0 ? 'Test Passed' : 'Test Failed';
-        };
-        Test.prototype.getTestSummary = function (result) {
+        }
+        getTestSummary(result) {
             return 'Total tests: <span id="tsUnitTotalCout">' + (result.passes.length + result.errors.length).toString() + '</span>. ' +
                 'Passed tests: <span id="tsUnitPassCount" class="good">' + result.passes.length + '</span>. ' +
                 'Failed tests: <span id="tsUnitFailCount" class="bad">' + result.errors.length + '</span>.';
-        };
-        Test.prototype.getTestResultList = function (testResults) {
+        }
+        getTestResultList(testResults) {
             var list = '';
             var group = '';
             var isFirst = true;
@@ -167,67 +153,62 @@ var tsUnit;
                 list += '<li class="' + resultClass + '">' + this.testRunLimiter.getLimiterForTest(group, result.funcName) + functionLabal + ': ' + this.encodeHtmlEntities(result.message) + '</li>';
             }
             return list + '</ul>';
-        };
-        Test.prototype.encodeHtmlEntities = function (input) {
-            return input.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-        };
-        return Test;
-    }());
-    tsUnit.Test = Test;
-    var TestRunLimiterRunAll = /** @class */ (function () {
-        function TestRunLimiterRunAll() {
         }
-        TestRunLimiterRunAll.prototype.isTestsGroupActive = function (groupName) {
+        encodeHtmlEntities(input) {
+            return input.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
+    }
+    tsUnit.Test = Test;
+    class TestRunLimiterRunAll {
+        isTestsGroupActive(groupName) {
             return true;
-        };
-        TestRunLimiterRunAll.prototype.isTestActive = function (testName) {
+        }
+        isTestActive(testName) {
             return true;
-        };
-        TestRunLimiterRunAll.prototype.isParametersSetActive = function (paramatersSetNumber) {
+        }
+        isParametersSetActive(paramatersSetNumber) {
             return true;
-        };
-        return TestRunLimiterRunAll;
-    }());
-    var TestRunLimiter = /** @class */ (function () {
-        function TestRunLimiter() {
-            this.groupName = null;
-            this.testName = null;
-            this.parameterSet = null;
+        }
+    }
+    class TestRunLimiter {
+        groupName = null;
+        testName = null;
+        parameterSet = null;
+        constructor() {
             this.setRefreshOnLinksWithHash();
             this.translateStringIntoTestsLimit(window.location.hash);
         }
-        TestRunLimiter.prototype.isTestsGroupActive = function (groupName) {
+        isTestsGroupActive(groupName) {
             if (this.groupName === null) {
                 return true;
             }
             return this.groupName === groupName;
-        };
-        TestRunLimiter.prototype.isTestActive = function (testName) {
+        }
+        isTestActive(testName) {
             if (this.testName === null) {
                 return true;
             }
             return this.testName === testName;
-        };
-        TestRunLimiter.prototype.isParametersSetActive = function (paramatersSet) {
+        }
+        isParametersSetActive(paramatersSet) {
             if (this.parameterSet === null) {
                 return true;
             }
             return this.parameterSet === paramatersSet;
-        };
-        TestRunLimiter.prototype.getLimiterForTest = function (groupName, testName, parameterSet) {
-            if (parameterSet === void 0) { parameterSet = null; }
+        }
+        getLimiterForTest(groupName, testName, parameterSet = null) {
             if (parameterSet !== null) {
                 testName += '(' + parameterSet + ')';
             }
             return '&nbsp;<a href="#' + groupName + '/' + testName + '\" class="ascii">&#9658;</a>&nbsp;';
-        };
-        TestRunLimiter.prototype.getLimiterForGroup = function (groupName) {
+        }
+        getLimiterForGroup(groupName) {
             return '&nbsp;<a href="#' + groupName + '" class="ascii">&#9658;</a>&nbsp;';
-        };
-        TestRunLimiter.prototype.getLimitCleaner = function () {
+        }
+        getLimitCleaner() {
             return '<p><a href="#">Run all tests <span class="ascii">&#9658;</span></a></p>';
-        };
-        TestRunLimiter.prototype.setRefreshOnLinksWithHash = function () {
+        }
+        setRefreshOnLinksWithHash() {
             var previousHandler = window.onhashchange;
             window.onhashchange = function (ev) {
                 //            window.onhashchange = function (ev: HashChangeEvent) {
@@ -236,8 +217,8 @@ var tsUnit;
                     previousHandler.call(window, ev);
                 }
             };
-        };
-        TestRunLimiter.prototype.translateStringIntoTestsLimit = function (value) {
+        }
+        translateStringIntoTestsLimit(value) {
             var regex = /^#([_a-zA-Z0-9]+)((\/([_a-zA-Z0-9]+))(\(([0-9]+)\))?)?$/;
             var result = regex.exec(value);
             if (result === null) {
@@ -252,33 +233,26 @@ var tsUnit;
             if (result.length > 6 && !!result[6]) {
                 this.parameterSet = parseInt(result[6], 10);
             }
-        };
-        return TestRunLimiter;
-    }());
-    var TestContext = /** @class */ (function () {
-        function TestContext() {
         }
-        TestContext.prototype.setUp = function () {
-        };
-        TestContext.prototype.tearDown = function () {
-        };
-        TestContext.prototype.areIdentical = function (expected, actual, message) {
-            if (message === void 0) { message = ''; }
+    }
+    class TestContext {
+        setUp() {
+        }
+        tearDown() {
+        }
+        areIdentical(expected, actual, message = '') {
             if (expected !== actual) {
                 throw this.getError('areIdentical failed when given ' +
                     this.printVariable(expected) + ' and ' + this.printVariable(actual), message);
             }
-        };
-        TestContext.prototype.areNotIdentical = function (expected, actual, message) {
-            if (message === void 0) { message = ''; }
+        }
+        areNotIdentical(expected, actual, message = '') {
             if (expected === actual) {
                 throw this.getError('areNotIdentical failed when given ' +
                     this.printVariable(expected) + ' and ' + this.printVariable(actual), message);
             }
-        };
-        TestContext.prototype.areCollectionsIdentical = function (expected, actual, message) {
-            var _this = this;
-            if (message === void 0) { message = ''; }
+        }
+        areCollectionsIdentical(expected, actual, message = '') {
             function resultToString(result) {
                 var msg = '';
                 while (result.length > 0) {
@@ -286,12 +260,12 @@ var tsUnit;
                 }
                 return msg;
             }
-            var compareArray = function (expected, actual, result) {
+            var compareArray = (expected, actual, result) => {
                 var indexString = '';
                 if (expected === null) {
                     if (actual !== null) {
                         indexString = resultToString(result);
-                        throw _this.getError('areCollectionsIdentical failed when array a' +
+                        throw this.getError('areCollectionsIdentical failed when array a' +
                             indexString + ' is null and b' +
                             indexString + ' is not null', message);
                     }
@@ -299,13 +273,13 @@ var tsUnit;
                 }
                 else if (actual === null) {
                     indexString = resultToString(result);
-                    throw _this.getError('areCollectionsIdentical failed when array a' +
+                    throw this.getError('areCollectionsIdentical failed when array a' +
                         indexString + ' is not null and b' +
                         indexString + ' is null', message);
                 }
                 if (expected.length !== actual.length) {
                     indexString = resultToString(result);
-                    throw _this.getError('areCollectionsIdentical failed when length of array a' +
+                    throw this.getError('areCollectionsIdentical failed when length of array a' +
                         indexString + ' (length: ' + expected.length + ') is different of length of array b' +
                         indexString + ' (length: ' + actual.length + ')', message);
                 }
@@ -318,17 +292,16 @@ var tsUnit;
                     else if (expected[i] !== actual[i]) {
                         result.push(i);
                         indexString = resultToString(result);
-                        throw _this.getError('areCollectionsIdentical failed when element a' +
-                            indexString + ' (' + _this.printVariable(expected[i]) + ') is different than element b' +
-                            indexString + ' (' + _this.printVariable(actual[i]) + ')', message);
+                        throw this.getError('areCollectionsIdentical failed when element a' +
+                            indexString + ' (' + this.printVariable(expected[i]) + ') is different than element b' +
+                            indexString + ' (' + this.printVariable(actual[i]) + ')', message);
                     }
                 }
                 return;
             };
             compareArray(expected, actual, []);
-        };
-        TestContext.prototype.areCollectionsNotIdentical = function (expected, actual, message) {
-            if (message === void 0) { message = ''; }
+        }
+        areCollectionsNotIdentical(expected, actual, message = '') {
             try {
                 this.areCollectionsIdentical(expected, actual);
             }
@@ -336,34 +309,28 @@ var tsUnit;
                 return;
             }
             throw this.getError('areCollectionsNotIdentical failed when both collections are identical', message);
-        };
-        TestContext.prototype.isTrue = function (actual, message) {
-            if (message === void 0) { message = ''; }
+        }
+        isTrue(actual, message = '') {
             if (!actual) {
                 throw this.getError('isTrue failed when given ' + this.printVariable(actual), message);
             }
-        };
-        TestContext.prototype.isFalse = function (actual, message) {
-            if (message === void 0) { message = ''; }
+        }
+        isFalse(actual, message = '') {
             if (actual) {
                 throw this.getError('isFalse failed when given ' + this.printVariable(actual), message);
             }
-        };
-        TestContext.prototype.isTruthy = function (actual, message) {
-            if (message === void 0) { message = ''; }
+        }
+        isTruthy(actual, message = '') {
             if (!actual) {
                 throw this.getError('isTrue failed when given ' + this.printVariable(actual), message);
             }
-        };
-        TestContext.prototype.isFalsey = function (actual, message) {
-            if (message === void 0) { message = ''; }
+        }
+        isFalsey(actual, message = '') {
             if (actual) {
                 throw this.getError('isFalse failed when given ' + this.printVariable(actual), message);
             }
-        };
-        TestContext.prototype.throws = function (a, message, errorString) {
-            if (message === void 0) { message = ''; }
-            if (errorString === void 0) { errorString = ''; }
+        }
+        throws(a, message = '', errorString = '') {
             var actual;
             if (a.fn) {
                 actual = a.fn;
@@ -385,9 +352,8 @@ var tsUnit;
             if (!isThrown) {
                 throw this.getError('did not throw an error', message || '');
             }
-        };
-        TestContext.prototype.executesWithin = function (actual, timeLimit, message) {
-            if (message === void 0) { message = null; }
+        }
+        executesWithin(actual, timeLimit, message = null) {
             function getTime() {
                 return window.performance.now();
             }
@@ -406,25 +372,23 @@ var tsUnit;
                 throw this.getError('isExecuteTimeLessThanLimit fails when execution time of given code (' + timeToString(executingTime) + ' ms) ' +
                     'exceed the given limit(' + timeToString(timeLimit) + ' ms)', message);
             }
-        };
-        TestContext.prototype.fail = function (message) {
-            if (message === void 0) { message = ''; }
+        }
+        fail(message = '') {
             throw this.getError('fail', message);
-        };
-        TestContext.prototype.getError = function (resultMessage, message) {
-            if (message === void 0) { message = ''; }
+        }
+        getError(resultMessage, message = '') {
             if (message) {
                 return new Error(resultMessage + '. ' + message);
             }
             return new Error(resultMessage);
-        };
-        TestContext.getNameOfClass = function (inputClass) {
+        }
+        static getNameOfClass(inputClass) {
             // see: https://www.stevefenton.co.uk/Content/Blog/Date/201304/Blog/Obtaining-A-Class-Name-At-Runtime-In-TypeScript/
             var funcNameRegex = /function (.{1,})\(/;
             var results = (funcNameRegex).exec(inputClass.constructor.toString());
             return (results && results.length > 1) ? results[1] : '';
-        };
-        TestContext.prototype.printVariable = function (variable) {
+        }
+        printVariable(variable) {
             if (variable === null) {
                 return '"null"';
             }
@@ -432,29 +396,17 @@ var tsUnit;
                 return '{object: ' + TestContext.getNameOfClass(variable) + '}';
             }
             return '{' + (typeof variable) + '} "' + variable + '"';
-        };
-        return TestContext;
-    }());
+        }
+    }
     tsUnit.TestContext = TestContext;
-    var TestClass = /** @class */ (function (_super) {
-        __extends(TestClass, _super);
-        function TestClass() {
-            return _super !== null && _super.apply(this, arguments) || this;
-        }
-        TestClass.prototype.parameterizeUnitTest = function (method, parametersArray) {
+    class TestClass extends TestContext {
+        parameterizeUnitTest(method, parametersArray) {
             method.parameters = parametersArray;
-        };
-        return TestClass;
-    }(TestContext));
-    tsUnit.TestClass = TestClass;
-    var FakeFactory = /** @class */ (function () {
-        function FakeFactory() {
         }
-        FakeFactory.getFake = function (obj) {
-            var implementations = [];
-            for (var _i = 1; _i < arguments.length; _i++) {
-                implementations[_i - 1] = arguments[_i];
-            }
+    }
+    tsUnit.TestClass = TestClass;
+    class FakeFactory {
+        static getFake(obj, ...implementations) {
             var fakeType = function () { };
             this.populateFakeType(fakeType, obj);
             var fake = new fakeType();
@@ -470,8 +422,8 @@ var tsUnit;
                 fake[impl[memberNameIndex]] = impl[memberValueIndex];
             }
             return fake;
-        };
-        FakeFactory.populateFakeType = function (fake, toCopy) {
+        }
+        static populateFakeType(fake, toCopy) {
             for (var property in toCopy) {
                 if (toCopy.hasOwnProperty(property)) {
                     fake[property] = toCopy[property];
@@ -482,33 +434,33 @@ var tsUnit;
             };
             __.prototype = toCopy.prototype;
             fake.prototype = new __();
-        };
-        return FakeFactory;
-    }());
+        }
+    }
     tsUnit.FakeFactory = FakeFactory;
-    var TestDefintion = /** @class */ (function () {
-        function TestDefintion(testClass, name) {
+    class TestDefintion {
+        testClass;
+        name;
+        constructor(testClass, name) {
             this.testClass = testClass;
             this.name = name;
         }
-        return TestDefintion;
-    }());
-    var TestDescription = /** @class */ (function () {
-        function TestDescription(testName, funcName, parameterSetNumber, message) {
+    }
+    class TestDescription {
+        testName;
+        funcName;
+        parameterSetNumber;
+        message;
+        constructor(testName, funcName, parameterSetNumber, message) {
             this.testName = testName;
             this.funcName = funcName;
             this.parameterSetNumber = parameterSetNumber;
             this.message = message;
         }
-        return TestDescription;
-    }());
+    }
     tsUnit.TestDescription = TestDescription;
-    var TestResult = /** @class */ (function () {
-        function TestResult() {
-            this.passes = [];
-            this.errors = [];
-        }
-        return TestResult;
-    }());
+    class TestResult {
+        passes = [];
+        errors = [];
+    }
     tsUnit.TestResult = TestResult;
 })(tsUnit || (tsUnit = {}));

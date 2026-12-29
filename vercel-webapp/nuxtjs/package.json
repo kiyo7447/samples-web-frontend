@@ -1,17 +1,22 @@
 {
   "name": "nuxtjs",
-  "version": "1.0.0",
-  "description": "My astonishing Nuxt.js project",
-  "author": "msweeneydev",
+  "version": "2.0.0",
   "private": true,
+  "type": "module",
   "scripts": {
-    "dev": "nuxt",
+    "dev": "nuxt dev",
     "build": "nuxt generate",
-    "start": "nuxt start"
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare"
   },
   "dependencies": {
-    "core-js": "^3.15.0",
-    "nuxt": "^2.15.7"
+    "nuxt": "^4.7.1",
+    "vue": "^3.5.48"
   },
-  "devDependencies": {}
+  "overrides": {
+    "tar": "^8.2.3",
+    "readdir-glob": {
+      "minimatch": "^11.0.30"
+    }
+  }
 }

@@ -3,39 +3,43 @@ var UIRouterEx;
 (function (UIRouterEx) {
     "use strict";
     //メールのサンプルデータ
-    var Product = /** @class */ (function () {
-        function Product(id, title, description, price) {
+    class Product {
+        constructor(id, title, description, price) {
             this.id = id;
             this.title = title;
             this.description = description;
             this.price = price;
         }
-        return Product;
-    }());
-    var contents = [{
+        id;
+        title;
+        description;
+        price;
+    }
+    const contents = [{
             id: 0, title: "ほげほげ", description: "ほげ", price: 100
         }, {
             id: 1, title: "ふごふご", description: "ふご", price: 200
         }, {
             id: 2, title: "ふがふが", description: "ふが", price: 300
         }];
-    var ListCtrl = /** @class */ (function () {
-        function ListCtrl($scope, $http) {
+    class ListCtrl {
+        $scope;
+        constructor($scope, $http) {
             this.$scope = $scope;
             $scope.contents = contents;
         }
-        return ListCtrl;
-    }());
+    }
     UIRouterEx.ListCtrl = ListCtrl;
-    var DetailCtrl = /** @class */ (function () {
+    class DetailCtrl {
+        $scope;
+        $stateParams;
         //パラメータの順番はどちらでも動作する
         //        constructor(private $scope: IDetailScope, private $stateParams: IStateParams, $http: ng.IHttpService) {
-        function DetailCtrl($scope, $http, $stateParams) {
+        constructor($scope, $http, $stateParams) {
             this.$scope = $scope;
             this.$stateParams = $stateParams;
             $scope.detail = contents[$stateParams.detail_id];
         }
-        return DetailCtrl;
-    }());
+    }
     UIRouterEx.DetailCtrl = DetailCtrl;
 })(UIRouterEx || (UIRouterEx = {}));

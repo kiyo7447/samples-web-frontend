@@ -7,13 +7,13 @@ Backbone.jsをTypeScriptから使う、アドレス帳を題材にしたサン�
 `TypeScriptBackbone/` の主なファイルは次のとおりです。
 
 - `addressbooks.ts`: アドレス帳のモデルなど
-- `app.ts`: アプリケーションの処理
+- `app.ts`: 時刻の表示
 - `index.html`: 画面
 
 ## 環境
 
-- .NET Framework 4.5.1（Webプロジェクト）
-- TypeScript / Backbone.js / Underscore.js / jQuery
+- TypeScript 7 / Backbone.js 1.6 / Backbone.localStorage 2.1 / Underscore.js 1.13 / jQuery 4.1
+- .NET Framework 4.8（Webプロジェクト）
 
 ## 開き方
 
@@ -23,10 +23,10 @@ Webサーバー経由で `TypeScriptBackbone/index.html` を開きます。デ�
 
 ## TypeScriptのコンパイル
 
-`.js` はコンパイル済みです。`.ts` を変更したときは、TypeScript 6でコンパイルします。
+`.js` はコンパイル済みです。`.ts` を変更したときは、Node.jsを入れて次のコマンドでコンパイルします。型定義も一緒に入ります。
 
 ```shell
-npx -p typescript@6 tsc -p TypeScriptBackbone
+cd TypeScriptBackbone
+npm install
+npm run build
 ```
-
-`ignoreDeprecations` の指定はTypeScript 6用です。5以前では `tsconfig.json` から削除してください。

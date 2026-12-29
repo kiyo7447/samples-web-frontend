@@ -32,3 +32,7 @@ yarn-error.log*
 
 # vercel
 .vercel
+
+# typescript（nextが生成する）
+next-env.d.ts
+*.tsbuildinfo

@@ -1,5 +1,3 @@
-﻿
-
 //このサンプルは、変数名が規約どおりではありません。
 //ただしくないのですよ。
 //なぜかって？
@@ -29,8 +27,8 @@ namespace ServerAccess {
 
     interface IListScope extends ng.IScope {
         products: Product[];
-		errorMessage: string;
-		statusMessage: string;
+		errorMessage: string | null;
+		statusMessage: string | null;
     }
 
 	export class ListController {

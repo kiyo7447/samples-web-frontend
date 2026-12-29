@@ -1,4 +1,4 @@
-﻿<table>
+<table>
     <tr>
         <td><strong>送信者</strong></td>
         <td><strong>件名</strong></td>
@@ -6,10 +6,10 @@
     </tr>
     <tr ng-repeat="message in messages">
         <td>{{message.sender}}</td>
-        <td><a href="#/AMail/{{message.id}}">{{message.subject}}</a></td>
+        <td><a href="#!/AMail/{{message.id}}">{{message.subject}}</a></td>
         <td>{{message.date | date:'yyyy/MM/dd HH:mm'}}</td>
     </tr>
 </table>
 <div>
-	<a href="#/">Menuへ戻る</a>
+	<a href="#!/Menu">Menuへ戻る</a>
 </div>

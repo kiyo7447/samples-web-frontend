@@ -1,4 +1,3 @@
-﻿
 namespace Bootstrap {
 
 	interface IMainScope extends ng.IScope {
@@ -21,4 +20,3 @@ namespace Bootstrap {
 
     }
 }
- 
