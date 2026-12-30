@@ -44,7 +44,11 @@
                 {
                     @Html.ActionLink("変更", "AddPhoneNumber")
                     @: &nbsp;|&nbsp;
-                    @Html.ActionLink("削除", "RemovePhoneNumber")
+                    using (Html.BeginForm("RemovePhoneNumber", "Manage", FormMethod.Post, new { @class = "d-inline" }))
+                    {
+                        @Html.AntiForgeryToken()
+                        <input type="submit" value="削除" class="btn btn-link p-0" />
+                    }
                 }
                 else
                 {

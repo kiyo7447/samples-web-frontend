@@ -73,9 +73,8 @@ namespace AngularJSAndTypeScriptServer.Controllers
                 return View(model);
             }
 
-            // これは、アカウント ロックアウトの基準となるログイン失敗回数を数えません。
-            // パスワード入力失敗回数に基づいてアカウントがロックアウトされるように設定するには、shouldLockout: true に変更してください。
-            var result = await SignInManager.PasswordSignInAsync(model.Email, model.Password, model.RememberMe, shouldLockout: false);
+            // パスワードを続けて間違えると、しばらくログインできなくする。回数と時間は、IdentityConfig.csで設定する。
+            var result = await SignInManager.PasswordSignInAsync(model.Email, model.Password, model.RememberMe, shouldLockout: true);
             switch (result)
             {
                 case SignInStatus.Success:
@@ -249,10 +248,11 @@ namespace AngularJSAndTypeScriptServer.Controllers
                 return View(model);
             }
             var user = await UserManager.FindByNameAsync(model.Email);
-            if (user == null)
+            if (user == null || !await UserManager.VerifyUserTokenAsync(user.Id, "ResetPassword", model.Code))
             {
-                // ユーザーが存在しないことを公開しません。
-                return RedirectToAction("ResetPasswordConfirmation", "Account");
+                // メールアドレスが登録されているかどうかを知られないように、どちらの場合も同じ結果を返す。
+                ModelState.AddModelError("", "リセット用のリンクが正しくないか、期限が切れています。");
+                return View();
             }
             var result = await UserManager.ResetPasswordAsync(user.Id, model.Code, model.Password);
             if (result.Succeeded)
