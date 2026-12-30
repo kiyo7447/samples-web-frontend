@@ -152,24 +152,62 @@ class Address extends ModelCommon {
 }
 
 
+const STORAGE_KEY = "addressbook-sample";
+
 //
 class AddressCollection extends Backbone.Collection<Address>
 {
 	model = Address;
 		
 	//addressbook-sampleというキーでlocalStorageを使う
-	localStorage = new LocalStorage("addressbook-sample");
+	localStorage = new LocalStorage(STORAGE_KEY);
 
+	//保存されているIDの一覧を読み直す。
+	//一覧は最初に読んだものが使われ続けるため、そのまま書き込むと、ほかのタブが追加したデータが一覧から消える
+	reopen() {
+		this.localStorage = new LocalStorage(STORAGE_KEY);
+	}
+
+	//保存されている内容を読み直して、画面に反映する
+	reload() {
+		this.reopen();
+		this.fetch({ reset: true });
+	}
+
+	//保存されている名前を返す。ないときはundefinedを返す
+	storedName(address: Address): string | undefined {
+		return this.localStorage.find(address)?.name;
+	}
+
+	//追加に失敗したとき、IDの一覧に入らなかったデータが残ることがあるため、消す
+	discard(address: Address) {
+		this.reopen();
+		if (!_.contains(this.localStorage.records, String(address.id))) {
+			window.localStorage.removeItem(`${STORAGE_KEY}-${address.id}`);
+		}
+	}
 }
 
 
 
 const g_Addresses = new AddressCollection();
 
+//ほかのタブが保存すると、storageイベントが届く（保存したタブ自身には届かない）
+//keyは、localStorage全体が消されたときだけnullになる
+window.addEventListener("storage", (e) => {
+	if (e.key === null || e.key.startsWith(STORAGE_KEY)) {
+		g_Addresses.reload();
+	}
+});
+
 //エラーメッセージを表示する。空の配列を渡すと消える。
 //#msgはAddressViewの要素（li）の外にあるため、this.$("#msg")では見つからず、$("#msg")で探す。
 function showMessage(errors: IValidationError[]) {
 	$("#msg").text(_.pluck(errors, "message").join(" "));
+}
+
+function showError(message: string) {
+	showMessage([{ attr: "", message }]);
 }
 
 class AddressView extends Backbone.View<Address> {
@@ -209,17 +247,39 @@ class AddressView extends Backbone.View<Address> {
 	}
 
 	_rename() {
-		const newName = window.prompt("新しい名前を入力してください。", this.model.get("name"));
+		const oldName = this.model.get("name");
+		const newName = window.prompt("新しい名前を入力してください。", oldName);
 		//キャンセルするとnullが返る
 		if (newName === null) return;
 
 		showMessage([]);
+
+		//入力を待つ間に、ほかのタブが変更しているかもしれない。気付かずに上書きしないように、保存されている値と比べる
+		const storedName = g_Addresses.storedName(this.model);
+		if (storedName !== oldName) {
+			g_Addresses.reload();
+			showError(storedName === undefined
+				? "ほかのタブで削除されたため、変更できませんでした。"
+				: "ほかのタブで変更されたため、保存しませんでした。内容を確認して、やり直してください。");
+			return;
+		}
+
 		//saveはvalidateを呼び、失敗すると保存せずにfalseを返す
-		this.model.save({ name: newName });
+		//wait: trueを付けると、保存に成功してから画面の名前が変わる
+		g_Addresses.reopen();
+		this.model.save({ name: newName }, {
+			wait: true,
+			error: () => showError("保存できませんでした。変更する前の名前に戻しました。")
+		});
 	}
 
 	_clear() {
-		this.model.destroy();
+		showMessage([]);
+		g_Addresses.reopen();
+		this.model.destroy({
+			wait: true,
+			error: () => showError("削除できませんでした。")
+		});
 	}
 }
 
@@ -260,17 +320,34 @@ class AppView extends Backbone.View {
 		//日本語入力の確定に使ったEnterキーは無視する
 		if (e.key === "Enter" && !e.originalEvent?.isComposing) {
 			//Enterキーが押されたらモデルを追加する
-			//createは既定では検証しないため、validateを指定する。失敗するとfalseを返す
+			//createは既定では検証しないため、validateを指定する
+			//wait: trueを付けると、保存に成功してから一覧に加わる。入力欄も、保存に成功したときだけ消す
 			showMessage([]);
-			if (g_Addresses.create({ name: this.input.val() }, { validate: true })) {
-				this.input.val("");
-			}
+			g_Addresses.reopen();
+			g_Addresses.create({ name: this.input.val() }, {
+				validate: true,
+				wait: true,
+				success: () => { this.input.val(""); },
+				error: (address: Address) => {
+					g_Addresses.discard(address);
+					showError("保存できませんでした。ブラウザーの保存領域に空きがあるか確認してください。");
+				}
+			});
 		}
 	}
 
 	_deleteAll() {
 		//destroyするとコレクションからも消えるため、複製してから順に消す
-		g_Addresses.toArray().forEach((address) => address.destroy());
+		showMessage([]);
+		g_Addresses.reopen();
+		const failed: string[] = [];
+		g_Addresses.toArray().forEach((address) => address.destroy({
+			wait: true,
+			error: () => { failed.push(address.get("name")); }
+		}));
+		if (failed.length) {
+			showError(`${failed.length}件を削除できませんでした: ${failed.join("、")}`);
+		}
 	}
 }
 

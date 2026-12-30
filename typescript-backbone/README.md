@@ -19,6 +19,8 @@ Backbone.jsをTypeScriptから使う、アドレス帳を題材にしたサン�
 
 Webサーバー経由で `TypeScriptBackbone/index.html` を開きます。データはブラウザーのlocalStorageに保存されます。名前をダブルクリックすると変更できます。
 
+複数のタブで開くと、1つのタブの変更がほかのタブにも反映されます。変更の入力中にほかのタブが同じ名前を変更したときは、上書きせずにメッセージを表示します。
+
 `TypeScriptBackbone.sln` をVisual Studioで開きます。
 
 ## TypeScriptのコンパイル

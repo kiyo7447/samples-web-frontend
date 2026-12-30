@@ -5,11 +5,16 @@
   let error = $state("");
 
   onMount(async () => {
-    const res = await fetch("/api/date");
-    if (res.ok) {
-      date = await res.text();
-    } else {
-      error = `APIの呼び出しに失敗しました（${res.status}）。`;
+    try {
+      const res = await fetch("/api/date");
+      if (res.ok) {
+        date = await res.text();
+      } else {
+        error = `APIの呼び出しに失敗しました（${res.status}）。`;
+      }
+    } catch {
+      // 通信できないときは、応答がなく、fetchが例外になる。
+      error = "APIに接続できませんでした。";
     }
   });
 </script>

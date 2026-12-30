@@ -6,7 +6,8 @@ using System.Web;
 
 namespace AngularJSAndTypeScriptServer.Models
 {
-	public class MasterInitializer  :DropCreateDatabaseAlways<MasterContext>
+	//データベースがないときだけ作る。DropCreateDatabaseAlwaysにすると、起動のたびに登録したデータがすべて消える
+	public class MasterInitializer : CreateDatabaseIfNotExists<MasterContext>
 	{
 		protected override void Seed(MasterContext context)
 		{

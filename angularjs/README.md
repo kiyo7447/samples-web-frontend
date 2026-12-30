@@ -19,6 +19,8 @@ AngularJSの機能を、1機能1ページで試したサンプル集です。一
 
 サーバー側のパッケージは、Visual Studioでのビルド時にNuGetから復元されます。
 
+商品のデータベースは、ないときだけ作り、最初の3件を登録します。モデル（`Product`）を変更したときは自動で作り直さないため、データベースを削除してから起動してください。
+
 ## 開き方
 
 画面側は、Webサーバー経由で `AngularJS/index.html` を開くと試せます。`router.html` の「ServerAccess」だけは、サーバー側（`AngularJSServer`）の起動とSQL Server LocalDBが必要です。

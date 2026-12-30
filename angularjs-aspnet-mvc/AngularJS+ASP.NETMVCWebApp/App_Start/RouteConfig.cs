@@ -30,12 +30,25 @@ namespace App.Web1
 				defaults: new { controller = "Home", action = "Login" }
 			);
 
+			// 存在しない画面を下のNotFoundへ回すため、コントローラーごとに対象を限定する。アクションを増やしたら追記する
 			routes.MapRoute(
-				name: "Default",
-				url: "{controller}/{action}/{id}",
-				defaults: new { controller = "Home", action = "Index", id = UrlParameter.Optional },
-				// 存在しない画面を下のNotFoundへ回すため、対象を限定する。アクションを増やしたら追記する
-				constraints: new { controller = "Home|Jasmine|Error", action = "Index|About|Contacts|Login|Run|NotFound" }
+				name: "Home",
+				url: "home/{action}",
+				defaults: new { controller = "Home", action = "Index" },
+				constraints: new { action = "Index|About|Contacts|Login" }
+			);
+
+			routes.MapRoute(
+				name: "Jasmine",
+				url: "jasmine/{action}",
+				defaults: new { controller = "Jasmine" },
+				constraints: new { action = "Run" }
+			);
+
+			routes.MapRoute(
+				name: "Root",
+				url: "",
+				defaults: new { controller = "Home", action = "Index" }
 			);
 
 			routes.MapRoute(

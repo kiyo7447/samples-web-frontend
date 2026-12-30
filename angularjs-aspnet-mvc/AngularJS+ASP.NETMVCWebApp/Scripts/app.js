@@ -6,7 +6,11 @@ angular.module('app')
 
     // Gets executed during the provider registrations and configuration phase. Only providers and constants can be
     // injected here. This is to prevent accidental instantiation of services before they have been fully configured.
-    .config(['$stateProvider', '$locationProvider', function ($stateProvider, $locationProvider) {
+    .config(['$stateProvider', '$locationProvider', '$urlMatcherFactoryProvider', function ($stateProvider, $locationProvider, $urlMatcherFactoryProvider) {
+
+    // MVCのルーティングと同じく、大文字と小文字、末尾の「/」の有無を区別しない（stateより先に設定する）
+    $urlMatcherFactoryProvider.caseInsensitive(true);
+    $urlMatcherFactoryProvider.strictMode(false);
 
     // UI States, URL Routing & Mapping. For more info see: https://github.com/angular-ui/ui-router
     // ------------------------------------------------------------------------------------------------------------

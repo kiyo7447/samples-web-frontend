@@ -1,3 +1,4 @@
+using System;
 using System.Diagnostics;
 using System.Web.Mvc;
 
@@ -18,7 +19,7 @@ namespace App.Web1.Controllers
 				Debug.WriteLine($"homeValue={cookie.Value}");
 			}
 
-			return PartialOrShell(ajax);
+			return PartialOrShell(ajax, "~/");
 		}
 
 		public ActionResult About(string ajax = "false", string param = "")
@@ -35,15 +36,25 @@ namespace App.Web1.Controllers
 		// GET: /login
 		public ActionResult Login(string ajax = "false")
 		{
-			return PartialOrShell(ajax);
+			return PartialOrShell(ajax, "~/login");
 		}
 
-		private ActionResult PartialOrShell(string ajax)
+		/// <param name="canonicalPath">
+		/// 1つの画面を複数のURL（/ と /home/index など）で開けるときの、UI Router（app.js）と同じURL。
+		/// ほかのURLで開いたときは、ここへ移動する。移動しないと、UI Routerが該当なしと判断して404を表示する。
+		/// </param>
+		private ActionResult PartialOrShell(string ajax, string canonicalPath = null)
 		{
 			ViewBag.Ajax = ajax;
 			if (ajax == "true")
 			{
 				return PartialView();
+			}
+
+			var path = Request.AppRelativeCurrentExecutionFilePath;
+			if (canonicalPath != null && !string.Equals(path, canonicalPath, StringComparison.OrdinalIgnoreCase))
+			{
+				return Redirect(Url.Content(canonicalPath) + Request.Url.Query);
 			}
 			return View("None");
 		}

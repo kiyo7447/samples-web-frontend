@@ -16,7 +16,8 @@ AngularJSとASP.NET MVC 5のルーティングを組み合わせたWebアプリ�
 1. URLを直接開くと、MVCが外枠（`Views/Home/None.cshtml`）を返します。
 2. UI Routerが同じURLを `?ajax=true` 付きで取得し、外枠の中に表示します。
 3. 以降のリンクは、UI Routerがページを再読み込みせずに切り替えます。
-4. 存在しないURLは、404の画面（`Views/Error/NotFound.cshtml`）を表示します。
+4. 同じ画面を別のURL（`/home`、`/home/index`、`/home/login`）で開くと、UI RouterのURL（`/`、`/login`）へ移動します。
+5. 存在しないURLは、404の画面（`Views/Error/NotFound.cshtml`）を表示します。
 
 ## テスト
 
